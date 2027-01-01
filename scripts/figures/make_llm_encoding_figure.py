@@ -9,7 +9,7 @@ Right: the published map of prediction scores for GPT2-xl from Schrimpf et al. (
 Reads images/brainPredictionsLLM.png.
 """
 from matplotlib.patches import Circle
-from figure_style import IMAGES, DOT, INK, new_fig, finish, line, arrow, network, layer_box, strips, place_image
+from figure_style import IMAGES, DOT, INK, new_fig, finish, line, arrow, network, layer_box, strips, probe, place_image
 from line_art import brain, brain_site
 
 C = 0.18   # cell size in the strips
@@ -53,22 +53,12 @@ h, _ = numbered(ax, PX, net_y, LLM)
 line(ax, [hx1, PX - 0.2], [hy, net_y + h / 2], **DOT)
 ax.text(PX + 2.5 * C, net_y + h + 0.08, "LLM layer", ha="center", va="bottom", fontsize=8)
 
-# The probe: five input nodes, one per cell of a pattern, feeding one output node.
-mid = net_y + h / 2
-in_x, out_x, gap, rad = PX + 1.2, PX + 1.6, 0.16, 0.05
-ys = [mid + gap * (2 - i) for i in range(5)]
-for y in ys:
-    line(ax, [in_x + rad, out_x - rad], [y, mid], color="0.7", lw=0.4, z=1)
-for y in ys:
-    ax.add_patch(Circle((in_x, y), rad, facecolor="white", edgecolor=INK, lw=0.7, zorder=3))
-ax.add_patch(Circle((out_x, mid), rad, facecolor="white", edgecolor=INK, lw=0.7, zorder=3))
-arrow(ax, (PX + 5 * C + 0.06, mid), (in_x - rad - 0.06, mid))
-ax.text((in_x + out_x) / 2, ys[0] + 0.12, "probe", ha="center", va="bottom", fontsize=8)
+# The probe, with one input node under each column of the patterns, and its arrow to the predicted values.
+QX = PX + 5 * C + 0.65
+probe(ax, PX, net_y, 5, C, (QX - 0.06, net_y + h / 2))
 
 # Predicted values for one brain site, one per fragment.
-QX = out_x + 0.35
 strips(ax, QX, net_y, [[v] for v in PREDICTED], C)
-arrow(ax, (out_x + rad + 0.04, mid), (QX - 0.06, mid))
 ax.text(QX + C / 2, net_y + h + 0.08, "predicted", ha="center", va="bottom", fontsize=8)
 
 # Brain, with one site of the language network circled and linked to its recorded values.

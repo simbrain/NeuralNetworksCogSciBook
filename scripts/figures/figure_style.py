@@ -150,6 +150,19 @@ def strips(ax, x0, y0, rows, c=0.18, gap=0.1, lw=0.6):
     return n * c + (n - 1) * gap, centers
 
 
+def probe(ax, x0, y0, n, c, target, r=0.05):
+    """A linear probe hanging below a stack of strips whose lower left is (x0, y0): n input nodes, one centered under
+    each column of cells (width c), feeding one output node below them. An arrow leads from the output node, around the
+    strips' right side, to target."""
+    cx, y_in, y_out = x0 + n * c / 2, y0 - 0.3, y0 - 0.75
+    arrow(ax, (cx, y0 - 0.05), (cx, y_in + r + 0.03))
+    network(ax, cx, [(y_out, 1), (y_in, n)], gap=c, r=r)
+    x_turn = (x0 + n * c + target[0]) / 2
+    line(ax, [cx + r + 0.04, x_turn, x_turn], [y_out, y_out, target[1]], color=INK, lw=ARROW["lw"])
+    arrow(ax, (x_turn, target[1]), target)
+    ax.text(cx - 0.2, y_out, "probe", ha="right", va="center", fontsize=8)
+
+
 # CNN chapter: volumes as boxes ---------------------------------------------------------------------------------------
 # Boxes are drawn in cabinet projection: one channel is half a cell deep, so a 3x3x3 filter reads as a cube.
 
