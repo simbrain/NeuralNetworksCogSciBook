@@ -4,7 +4,7 @@ Grayscale, light gray grid lines, normal-weight labels, rounded joins (no miter 
 
 Every script writes SVG, PDF, and PNG to images/ through finish() or save(), wherever it is run from. An optional
 first argument sends the output to another directory instead, e.g. for checking a change:
-    python3 scripts/make_encoding_figure.py /tmp/figs
+    python3 scripts/figures/make_encoding_figure.py /tmp/figs
 Outputs carry no dates and use fixed SVG ids, so re-running a script does not change an unchanged figure.
 
 Sections: output, general drawing helpers, network diagrams, and the CNN chapter's boxes and example data.
@@ -22,7 +22,7 @@ from PIL import Image
 # Output -------------------------------------------------------------------------------------------------------------
 
 SCRIPTS = Path(__file__).resolve().parent
-IMAGES = SCRIPTS.parent / "images"                  # figures, and the published images some figures build on
+IMAGES = SCRIPTS.parent.parent / "images"           # figures, and the published images some figures build on
 DATA = SCRIPTS / "data"                             # digitized data that figures are drawn from
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else IMAGES
 plt.rcParams["svg.hashsalt"] = "figure_style"       # stable SVG ids

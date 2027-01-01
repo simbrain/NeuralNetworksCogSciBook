@@ -131,7 +131,7 @@ def draw_table(rows, formats, filename, highlight=()):
                                n_rows * row_height + 0.06,
                                fill=False, edgecolor="#cc2222", lw=2,
                                linestyle="--"))
-    fig.savefig(Path(__file__).resolve().parents[1] / "images" / filename)
+    fig.savefig(Path(__file__).resolve().parents[2] / "images" / filename)
 
 
 one = "{:.1f}".format

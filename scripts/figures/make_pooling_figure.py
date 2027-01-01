@@ -5,7 +5,7 @@
 pooled output below, one window outlined and connected to its output cell by light lines. The last
 row and column fit no window and are shown in light gray. Prints the pooled output.
 
-Usage: python3 scripts/make_pooling_figure.py [outdir]   (default: images)
+Usage: python3 scripts/figures/make_pooling_figure.py [outdir]   (default: images)
 """
 from figure_style import U, new_fig, finish, box, line, gray, outline_cells, SMILEY, BACKSLASH, convolve
 

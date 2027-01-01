@@ -6,7 +6,7 @@ Redraws of images by Soraya Boza, in the shared style of figure_style.py.
   filterComb      same, with the input channels and the filter's slices pulled apart
   filterBank      3x6x6 input, bank of five 3x3x3 filters, 5x4x4 output
 
-Usage: python3 scripts/make_filter_figures.py [outdir]   (default: images)
+Usage: python3 scripts/figures/make_filter_figures.py [outdir]   (default: images)
 """
 from figure_style import U, DS, new_fig, finish, box, sign, label, pointer
 

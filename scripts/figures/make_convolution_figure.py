@@ -9,7 +9,7 @@
 
 Prints the computed feature maps.
 
-Usage: python3 scripts/make_convolution_figure.py [outdir]   (default: images)
+Usage: python3 scripts/figures/make_convolution_figure.py [outdir]   (default: images)
 """
 import numpy as np
 from figure_style import U, DS, new_fig, finish, box, line, gray, outline_cells, SMILEY, BACKSLASH, SLASH, \

@@ -5,7 +5,7 @@ An AlexNet-like pipeline: input 3x227x227 -> 96 filters (3x11x11, stride 4) -> 3
 -> 120 filters (96x3x3, stride 3) -> flatten -> dense layer with 3 nodes. Boxes are schematic, not to
 scale. Output shapes are computed with the sliding-window formula and checked against the labels.
 
-Usage: python3 scripts/make_deepnet_figure.py [outdir]   (default: images)
+Usage: python3 scripts/figures/make_deepnet_figure.py [outdir]   (default: images)
 """
 import math
 from matplotlib.patches import Circle

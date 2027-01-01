@@ -145,7 +145,7 @@ pad = 4
 crop = Bbox([[(cols.min() - pad) / dpi, (h - rows.max() - pad) / dpi],
              [(cols.max() + pad) / dpi, (h - rows.min() + pad) / dpi]])
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 fig.savefig(root / "images/BasinsOfAttraction.pdf", bbox_inches=crop)
 if len(sys.argv) > 1:
     fig.savefig(sys.argv[1], dpi=150, bbox_inches=crop)

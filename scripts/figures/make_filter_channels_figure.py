@@ -6,7 +6,7 @@ Right: 16x2x2 input, 16x1x1 filter, 2x2 output.
 In each, the shaded receptive field runs through every channel of the input.
 Every object, depth included, is centered on one horizontal line (Y), as are the signs.
 
-Usage: python3 scripts/make_filter_channels_figure.py [outdir]   (default: images)
+Usage: python3 scripts/figures/make_filter_channels_figure.py [outdir]   (default: images)
 """
 from figure_style import U, DS, new_fig, finish, box, sign
 

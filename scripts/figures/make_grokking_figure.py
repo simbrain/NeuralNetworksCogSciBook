@@ -2,7 +2,7 @@
 
 Grokking: error on training problems and on new problems over training. The curves were digitized from the train
 and test loss curves for modular addition in Nanda et al. (2023), figure "mod_addition_loss_curve" in the arXiv
-source of 2301.05217 (scripts/data/grokking_*_loss.csv). The phase boundaries (memorization 0-1.4k epochs, circuit
+source of 2301.05217 (scripts/figures/data/grokking_*_loss.csv). The phase boundaries (memorization 0-1.4k epochs, circuit
 formation 1.4k-9.4k, cleanup 9.4k-14k) are from the same paper. Error (loss) is on a log scale, as in the paper.
 """
 import numpy as np

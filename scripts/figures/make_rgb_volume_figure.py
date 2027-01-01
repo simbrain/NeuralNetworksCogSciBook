@@ -6,7 +6,7 @@ the pot blue. The center is yellow, a mix of red and green, so it appears in two
 the book's convention, 0 is drawn as white, so the image has a white background rather than the black
 of true RGB.
 
-Usage: python3 scripts/make_rgb_volume_figure.py [outdir]   (default: images)
+Usage: python3 scripts/figures/make_rgb_volume_figure.py [outdir]   (default: images)
 """
 from matplotlib.colors import to_rgb
 from figure_style import U, DS, new_fig, finish, box, poly, sign, label
