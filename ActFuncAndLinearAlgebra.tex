@@ -95,12 +95,12 @@ An example of softmax applied to logits is shown in the right panel of figure \r
 \label{abridged_softmax}
 \end{figure}
 
-Figure \ref{abridged_softmax_temperatures} shows how changing temperature affects the same inputs.
+Figure \ref{abridged_softmax_temperatures} shows how changing temperature affects the same inputs. As $T$ approaches $0$, softmax approaches the winner-take-all function in figure \ref{abridged_softmax}.
 
 \begin{figure}[htbp]
 \centering
-\accessibleimage[width=.9\textwidth]{./images/softmaxDiffTemps.png}{Softmax groups at temperatures 0.05, one, and three, with progressively more evenly distributed outputs.}
-\caption[Jeff Yoshimi.]{Softmax for relatively low, medium, and high temperatures of $.05$, $1$, and $3$, respectively. At lower temperatures the probability distributions over nodes are more sharply peaked and at higher temperatures they are more spread out.}
+\accessibleimage[width=.9\textwidth]{./images/softmaxDiffTemps.png}{Softmax groups at temperatures 0.5, one, and three, with progressively more evenly distributed outputs.}
+\caption[Jeff Yoshimi.]{Softmax for relatively low, medium, and high temperatures of $.5$, $1$, and $3$, respectively. At lower temperatures the probability distributions over nodes are more sharply peaked and at higher temperatures they are more spread out.}
 \label{abridged_softmax_temperatures}
 \end{figure}
 
@@ -345,7 +345,7 @@ For a feed-forward layer, multiplying the input activation vector by the weight 
 \]
 The three entries are $1(1)+2(2)=5$, $1(3)+2(4)=11$, and $1(0)+2(1)=2$. Each column collects the incoming weights for one target, so each dot product is that target's weighted sum.
 
-Here is a quick way to sanity check your work using the shapes of the vectors and matrices. The input vector must have as many components as the matrix has rows, and the output must have as many components as the matrix has columns. In the example above the input has 2 components and the weight matrix has two rows, and the output has three components and the weight matrix has three rows.
+Here is a quick way to sanity check your work using the shapes of the vectors and matrices. The input vector must have as many components as the matrix has rows, and the output must have as many components as the matrix has columns. In the example above the input has 2 components and the weight matrix has two rows, and the output has three components and the weight matrix has three columns.
 
 For a feed-forward network, this operation computes a layer's weighted-input vector. With linear activations of slope $1$, no clipping, and zero bias,
 \[

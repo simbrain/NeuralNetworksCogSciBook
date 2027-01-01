@@ -231,32 +231,9 @@ $(u,\ell,m) = (1,0,1)$.
 As the slope parameter is varied, the shape of the sigmoid function changes. When the slope is
 large or ``steep'', the sigmoid will begin to look like the threshold function. When the slope is near $0$, it will begin to look more like a linear function.\footnote{When training neural networks, the slope parameter is not generally modified. However, changes to the weights attaching to a sigmoid are trained, and these are effectively equivalent to the slope parameter. Thus, with training, a sigmoid neuron can come to behave more or less like a threshold or linear function.}
 
-\section{Non-Local Activation Functions}\label{wta_softmax_section}
-% Ditch the non-local concept and remove refs to neurongroups? Not that important here
+\section{Logits and Softmax}\label{wta_softmax_section}
 
-The activation functions we have discussed thus far are local in the sense of being computable based on information available at the neuron, by way of its connections to other neurons. However, in some cases a neuron's activation can only be computed based on the state of other neurons in a group.\footnote{This is not biologically realistic, since a real neuron can only do things based on information available to it locally, but these functions often have useful formal and mathematical properties, and can in some cases be justified as valid simplifications or approximations of network activity.} These are often called ``layers'', as in a type of node layer. In Simbrain this is represented by drawing a border around the neurons (these structures are called neuron groups in Simbrain), as in figure \ref{wta_softmax}.
-
-\begin{figure}[h]
-\centering
-\accessibleimage[scale=.4]{./images/softmax_wta.png}{Comparison of winner-take-all and softmax groups. Both receive inputs three, two, and one. Winner-take-all outputs one, zero, zero; softmax outputs approximately point seven, point two, point one.}
-\caption[Jeff Yoshimi.]{A winner-take-all and a softmax activation function. All weight strengths are 1 and the connections are one-to-one so the weighted inputs are just the input values visible in the figure. The boundary around the nodes in the ``neuron group'' indicates that they are all taken into consideration when computing the activations.}
-\label{wta_softmax}
-\end{figure}
-
-A simple example is a \glossary{winner-take-all} activation function like the one shown in the left panel of figure \ref{wta_softmax}. In this case all the weighted inputs to a group of neurons are computed, and the activation for the node which received the greatest weighted input (in this example, the node on the left) is set to a prescribed winning number like 1, and activations for the rest of the nodes are set to a losing number, usually 0.
-
-\begin{eqnarray*}
-a_k &=& f(n_k) =
-\begin{cases}
-    \text{win\_value} & \text{if } n_k = \max(n_1, n_2, \dots, n_m) \\
-    0 & \text{otherwise}
-\end{cases}
-\end{eqnarray*}
-
-This obviously requires considering every neuron in the group, even if they are not directly connected to each other.  Although this is unrealistic, it is a reasonable approximation of a network of inhibitory and excitatory connections  (compare the discussion of pools in IAC networks in section \extref{connectionism}).
-
-% Refs
-Another well-known example of a non-local activation function is the \glossary{softmax} activation function, which is often used for classification tasks. It converts the weighted inputs to a group of nodes into a probability distribution over those nodes---that is, a set of values all of which are between 0 and 1 which sum to 1.   These activations are often interpreted as probabilities associated with a group of class labels. For example if a softmax layer of a network trained to recognize visual inputs has nodes for cat, dog, and raccoon, then the softmax activations might be .05, .9, and .05, indicating a 5\% probability that the input pattern represents a cat, a 90\% probability that it represents a dog, and a 5\% that it represents a raccoon.
+The functions we have discussed so far are applied to each node separately. The \glossary{softmax} activation function is applied to a whole layer of nodes at once.\footnote{This is not biologically realistic, since a real neuron can only do things based on information available to it locally, but functions like this often have useful formal and mathematical properties, and can in some cases be justified as valid simplifications or approximations of network activity.} It is often used for classification tasks. It converts the weighted inputs to a group of nodes into a probability distribution over those nodes---that is, a set of values all of which are between 0 and 1 which sum to 1.   These activations are often interpreted as probabilities associated with a group of class labels. For example if a softmax layer of a network trained to recognize visual inputs has nodes for cat, dog, and raccoon, then the softmax activations might be .05, .9, and .05, indicating a 5\% probability that the input pattern represents a cat, a 90\% probability that it represents a dog, and a 5\% that it represents a raccoon.
 % Try this to get a feel for the exponential: https://www.wolframalpha.com/input?i=exp%28x%29%2C+exp%28x%2F2%29+and+exp%28x%2F.2%29+for+-2+to+2
 
 The formula for softmax is this:
@@ -265,9 +242,11 @@ a_k = f(n_k)
    = \frac{\exp\left(n_k/T\right)}
           {\displaystyle{\sum_{j=1}^N}\exp\left(n_j/T\right)}
 \end{equation*}
-That is, for each neuron $k$ in the softmax layer, its activation $a_k$ is computed as follows. The weighted input $n_k$ is exponentiated\footnote{In the context of softmax layers, weighted inputs---the raw inputs to the layer---are sometimes called ``logits'', in reference to the concept of a logit in statistics (\weburl{https://en.wikipedia.org/wiki/Logit}), which is a quantity that can take on any value from negative to positive infinity, and which is then transformed into a probability.}, and these exponentiated values are normalized (the summation on the bottom, which shows why the softmax activation function requires information about all nodes in a layer, and is thus part of a neuron group in Simbrain). $T$ is a temperature parameter which scales the weighted inputs before they are exponentiated, and is discussed further below.
+That is, for each neuron $k$ in the softmax layer, its activation $a_k$ is computed as follows. The weighted input $n_k$ is exponentiated, and these exponentiated values are normalized (the summation on the bottom, which shows why the softmax activation function requires information about all nodes in a layer). $T$ is a temperature parameter which scales the weighted inputs before they are exponentiated, and is discussed further below.
 
-The exponentiation step increases the influence of larger input values, producing a more sharply peaked distribution. The exponential function is shown in figure \ref{exponentiation}. Think of the x-axis as weighted input. As weighted input gets bigger, the exponential gets much bigger, so that larger values are accentuated. An example is shown in the right panel of figure \ref{wta_softmax}. Note how the inputs are 3, 2, and 1, but the softmax probabilities are .7, .2, and .1. The exponentiation step has accentuated the difference between the inputs.
+Weighted inputs to a softmax layer have a special name. They are called \glossary{logits}.\footnote{The name refers to the concept of a logit in statistics (\weburl{https://en.wikipedia.org/wiki/Logit}), which is a quantity that can take on any value from negative to positive infinity, and which can be transformed into a probability.} Logits can be negative or positive and need not sum to one. They are easy to interpret as ``scores'' for a particular output node, which is often a classification of some kind (for example, that an input image shows a particular animal or person). Larger logits like 15 or 42 correspond to strong scores, -15 and -42 to weaker scores. Softmax converts the entire vector of logits into probabilities.
+
+The exponentiation step increases the influence of larger input values, producing a more sharply peaked distribution. The exponential function is shown in figure \ref{exponentiation}. Think of the x-axis as weighted input. As weighted input gets bigger, the exponential gets much bigger, so that larger values are accentuated. An example is shown in the right panel of figure \ref{wta_softmax}. Note how the inputs (logits) are 3, 2, and 1, but the softmax probabilities are approximately .7, .2, and .1. The exponentiation step has accentuated the difference between the inputs.
 
 \begin{figure}[h]
 \centering
@@ -276,14 +255,23 @@ The exponentiation step increases the influence of larger input values, producin
 \label{exponentiation}
 \end{figure}
 
+\begin{figure}[h]
+\centering
+\accessibleimage[scale=.4]{./images/softmax_wta.png}{Comparison of winner-take-all and softmax groups. Both receive inputs three, two, and one. Winner-take-all outputs one, zero, zero; softmax outputs approximately point seven, point two, point one.}
+\caption[Jeff Yoshimi.]{A winner-take-all and a softmax activation function. All weight strengths are 1 and the connections are one-to-one so the weighted inputs are just the input values visible in the figure. The boundary around the nodes indicates that they are all taken into consideration when computing the activations. The one-to-one connections make it easy to see how weighted inputs become outputs; in a typical classification layer, each weighted input combines many incoming activations.}
+\label{wta_softmax}
+\end{figure}
+
 The temperature $T$ is a scaling parameter that controls how sharply peaked the softmax distribution is (see figure \ref{softmaxTemps}). When $T=1$ it is a default softmax function.  For high temperature values, larger than 1, the softmax distribution becomes more dispersed. Think of a ``hotter'' more active system, doing slightly more random or reckless things. In classification tasks, this can be interpreted as less confidence about the classification.  For small temperature values between 0 and 1 the distribution becomes more sharply peaked. Think of a ``cooler'' more restrained system. In a classification task this can be interpreted as more confidence about the predictions.  One application of temperature is to large language models (chapter \extref{ch_transformers}), where turning the temperature up can encourage the system to produce less predictable responses and turning it down can lead it to rely more on its training data.
 
 \begin{figure}[h]
 \centering
-\accessibleimage[scale=.4]{./images/softmaxDiffTemps.png}{Three softmax groups with the same inputs three, two, and one at temperatures point zero five, one, and three. The output distribution is sharply concentrated at low temperature and progressively more even at higher temperatures.}
-\caption[Jeff Yoshimi.]{Softmax for relatively low, medium, and high temperatures of $.05$, $1$, and $3$, respectively. At lower temperatures the probability distributions over nodes is more sharply peaked and at higher temperatures it is more spread out.}
+\accessibleimage[scale=.4]{./images/softmaxDiffTemps.png}{Three softmax groups with the same inputs three, two, and one at temperatures point five, one, and three. The output distribution is sharply concentrated at low temperature and progressively more even at higher temperatures.}
+\caption[Jeff Yoshimi.]{Softmax for relatively low, medium, and high temperatures of $.5$, $1$, and $3$, respectively. At lower temperatures the probability distributions over nodes is more sharply peaked and at higher temperatures it is more spread out.}
 \label{softmaxTemps}
 \end{figure}
+
+As $T$ approaches $0$, softmax approaches a \glossary{winner-take-all} function, shown in the left panel of figure \ref{wta_softmax}: the node with the greatest weighted input has an activation of 1, and the rest have activations of 0 (assuming there is no tie for the greatest input). The low temperature example in figure \ref{softmaxTemps} is already close to this. Although it is unrealistic for a node's activation to depend directly on every other node in its layer, winner-take-all is a reasonable approximation of a network of inhibitory and excitatory connections (compare the discussion of pools in IAC networks in section \extref{connectionism}).
 
 \section{Exercises}\label{activation_function_exercises}
 
@@ -489,5 +477,11 @@ and $\ell=0$. This forces the activation to be $0.5$ when $n_k=0$ regardless
 of the slope $m$. Next, we set $m=0.0001$. The activation in response to
 $n_k=2$ is around $0.50020$ and in response to $n_k=2.5$ is around $0.50025$,
 both of which are far below $1$.
+
+\bigskip
+
+\stepcounter{ActFunctionCounter}
+\noindent
+{\bf \theActFunctionCounter.} Three nodes in a softmax layer have logits $(3,2,1)$ and temperature $T=1$. What are their activations, to two decimal places? How do they change if the temperature is increased to $T=3$ or decreased to $T=0.1$? {\bf Answer:} At $T=1$ the activations are approximately $(.67,.24,.09)$. At $T=3$ they are more spread out, approximately $(.45,.32,.23)$. At $T=0.1$ nearly all the probability goes to the first node, approximately $(1,0,0)$.
 
 \bigskip
