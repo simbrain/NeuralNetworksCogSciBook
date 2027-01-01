@@ -2,7 +2,6 @@
 \chapterauthor{Jeff Yoshimi, Scott Hotton}
 
 % Also see "indexing hell" comment at  http://neuralnetworksanddeeplearning.com/chap2.html
-% Identity matrix
 % NN discovers faster matrix product: https://www.nature.com/articles/s41586-022-05172-4. Oddly meta.
 
 In this chapter, we review some basic concepts of linear algebra with an 
@@ -243,7 +242,6 @@ Each vector above corresponds to one point in the figure. Notice that by
 visualizing the points we can immediately see a structure that is very hard if 
 not impossible to see just by looking at the list of vectors. This is how we deal with unwieldy high-dimensional data. 
 
-% Todo: Smooth writing and update glossary
 A projection is a mapping from a higher-dimensional space (sometimes called the ``upstairs'' space or ``total space'') to a lower-dimensional space (sometimes called the ``downstairs'' or ``base'' space).\footnote{This is not a formal definition but it will suffice for our purposes. Also note that we focus on vector spaces, but the concept of a projection (and of a dimensionality reduction technique) applies to other types of spaces besides vector spaces.} A method for producing a projection is a \glossary{dimensionality reduction} technique. We are all 
 familiar with projections insofar as we have seen globes, which are 3-dimensional objects, projected down to paper, which are 2-dimensional objects. 
 
@@ -255,7 +253,7 @@ especially distorted at the two poles, farthest away from the equator.
 \begin{figure}[h]
 \centering
 \accessibleimage[scale=1.8]{./images/Mercator.jpg}{A globe covered by a latitude-longitude grid is mapped to a rectangular Mercator world map, illustrating projection from a curved surface to a plane.}
-\caption[Scott Hotton's modification of an image from the Cartographic Research Lab at the University of Alabama.]{The Earth's surface in 3-dimensional space is rendered as a flat, 2-dimensional surface by the Mercator projection method. Most of the distortion
+\caption[Scott Hotton's modification of images from Wikimedia Commons. Left: NASA / Apollo 17 crew, Public Domain. Right: Strebe, Licensed Under CC BY-SA 3.0.]{The Earth's surface in 3-dimensional space is rendered as a flat, 2-dimensional surface by the Mercator projection method. Most of the distortion
 produced by the projection occurs near the Earth's poles so small regions 
 around the poles are cropped out from the maps. Most of the continents and
 oceans undergo little distortion by the projection which made it a popular 
@@ -392,7 +390,7 @@ the square root of the dot product of the vector with itself: $||\mathbf{x}|| =
 of $(2,5)$ is $ \sqrt{(2,5) \bullet (2,5)} = \sqrt{2^2+5^2} =  \sqrt{29} \approx 5.385$. These vectors are 
 shown in the left panel of figure \ref{metricfig}. 
 
-The process of normalizing a vector involves rescaling it so that its norm is 1 (see figure \ref{normalizeVectors}).\footnote{Other types of rescaling are discussed in chapter \extref{ch_data_science}.} When all the vectors in a set of vectors are normalized, they all lie on a hypersphere, and the main information they carry is the direction they point in. Here are some examples:
+The process of normalizing a vector involves rescaling it so that its norm is 1 (see figure \ref{normalizeVectors}).\footnote{Other types of rescaling are discussed in section \extref{wrangling}.} When all the vectors in a set of vectors are normalized, they all lie on a hypersphere, and the main information they carry is the direction they point in. Here are some examples:
 \begin{description}
 \item $$\textbf{u} = (2,0), \;\; \|\textbf{u}\| = 2, \;\; 
 \frac{\textbf{u}}{\|\textbf{u}\|} = (1,0)$$
@@ -538,8 +536,6 @@ multiple correlations or covariances. So in a sense dot product and cosine
 similarity are more row oriented, and correlation and covariance are more 
 column oriented.
 
-% Tighten up a bit and make it clear the first column is id column. Also maybe hint at the idea that u and v are variables for rows and x and y for columns, at least in this section
-   
 Covariance and correlation measure how 
 closely the values for two variables vary together about each of their respective means. 
 If, at each moment in time, the variables are usually either both above or both 
@@ -700,10 +696,7 @@ In Simbrain there is a tool that is often useful for comparing a set of vectors 
 \label{corrPlot}
 \end{figure}
 
-% Add some exercises to the end where they construct these
-
 \section{Matrices and Weight Matrices}\label{weightMatrices}
-% Officially stipulate our usage: components of a vectors, entries of a matrix.
 
    Another object studied in linear algebra is a \glossary{matrix}, which is a 
 rectangular array of numbers arranged into rows and columns: basically a table of 
@@ -718,7 +711,7 @@ values. Here is an example of a matrix:
 \]
 It is conventional to describe matrices by stating the number of rows and 
 columns they have, in that order. The example above is a $4 \times 3$ 
-matrix because it has 4 rows and 3 columns.\footnote{The notation for vectors typically includes a comma-separated list of the vector's components. The notation for matrices typically does not contain commas. A  matrix's components are only aligned into rows and columns without any extra characters to separate them. Otherwise we think of vectors as special cases of matrices. A vector with $n$ components can be represented as either a $1 \times n$ matrix or as an $n \times 1$ matrix. So far we have been representing vectors as $1 \times n$ matrices.} This is also called the \glossary{shape} of a matrix (a more formal definition of shape is given in the discussion of tensors below). Each row of a matrix is called a \glossary{row vector} and each column is called a \glossary{column vector}. The matrix above has four row vectors and
+matrix because it has 4 rows and 3 columns.\footnote{The notation for vectors typically includes a comma-separated list of the vector's components. The notation for matrices typically does not contain commas. A matrix's entries are only aligned into rows and columns without any extra characters to separate them. Otherwise we think of vectors as special cases of matrices. A vector with $n$ components can be represented as either a $1 \times n$ matrix or as an $n \times 1$ matrix. So far we have been representing vectors as $1 \times n$ matrices.} This is also called the \glossary{shape} of a matrix (a more formal definition of shape is given in the discussion of tensors below). Each row of a matrix is called a \glossary{row vector} and each column is called a \glossary{column vector}. The matrix above has four row vectors and
 three column vectors.\footnote{Note that vectors  are matrices and matrices are vectors!  As already noted, vectors are a special kind of a matrix, 
 a matrix with one row or one column. Conversely, matrices are technically a 
 kind of vector, since they satisfy the formal definition of a vector (they 
@@ -808,7 +801,6 @@ We now consider the recurrent case, starting with the recurrent network shown in
 
 Figure \ref{sparseRecurrent} shows another example, that shows what we do when some links are missing. If a weight does not exist, it is represented by a $0$ in the corresponding matrix. Here is its representation:
 
-% Make this a table with a caption but keep this position
 \begin{minipage}{0.5\textwidth}
 \centering
 \[
@@ -842,7 +834,6 @@ Figure \ref{sparseRecurrent} shows another example, that shows what we do when s
 
 \noindent Now let's check your understanding: there are 4 nodes and thus the matrix is 4-by-4. There are two positive weights and two negative weights, and there are two positive entries and two negative entries in the table. Node 4 is self-connected and the fourth diagonal entry is non-zero. Nodes 1 and 4 have two weights in their fan-in and those two columns have two entries.
 
-% Change refs below to refs to the table
 In the special case where most of the entries in a weight matrix are $0$, the matrix is called a \glossary{sparse matrix}. The matrix representing the weights in figure \ref{sparseRecurrent} is sparse. A sparse matrix is contrasted with a dense matrix, where most of the entries are non-zero. Really these are two ends of a continuum described by a number called \glossary{sparsity}, which ranges from $0$ to $1$, and where higher values are more sparse. The sparsity of a matrix is obtained by counting how many zero entries the matrix has and dividing by the total number of entries. If all of the matrix entries are $0$ then the sparsity of the matrix is $1$. If half of the entries are $0$ then the sparsity is $.5$. If none of the matrix entries are $0$ then the sparsity of the matrix is $0$. The matrix in the table above has $16$ entries, $12$ of which are $0$, so its sparsity is $12/16 = 3/4 = .75$. Sparse weight matrices represent sparsely connected networks, where only a few of the possible connections between relevant nodes exist (recall that a matrix representation of a network uses $0$ to represent the absence of a connection). Dense matrices are used to represent densely connected networks. The word ``dense connection'' or ``dense weight layer'' in this context often implies a sparsity of $0$, that is, an ``all-to-all'' or ``fully connected'' set of weights between relevant nodes.
 
 \section{Matrix Multiplication (Part 1)}\label{matrixProduct1}
@@ -997,7 +988,6 @@ Consider a matrix multiplication
 \mathbf{A}\mathbf{B} = \mathbf{C}
 \end{align*}
 
-% Need lots of new exercises 
 % A picture with arrows showing the inner dimensions match would be nice
 Prior to computing a matrix product one can first check that a matrix multiplication is possible, and also anticipate what the shape of the output will be. This is a useful place to begin because it's relatively easy. If $\mathbf{A}$ has shape $(m, n)$ and matrix $\mathbf{B}$ has shape $(n, p)$, then the product $\mathbf{C}$ is defined and has shape $(m, p)$. For example: 
 \[
@@ -1091,14 +1081,10 @@ Second, the arrow straight from the input to the output represents a \glossary{s
 
 In the right panel of figure \ref{flowPerspective}, we abstract even further and represent the two matrices (and an activation function)  as a single processor. The residual stream serves as the main conduit of information, while the MLP operates as a side module that reads, transforms, and reinjects representations into that stream. We can have many different operations of reading from and writing to a residual stream as we move up through the layers of a network. This will be important later when we discuss transformers and their mechanistic interpretation.
 
-% Citations
-% All components of a transformer (the token embedding, attention heads, MLP layers, and unembedding) communicate with each other by reading and writing to different subspaces of the residual stream. Rather than analyze the residual stream vectors, it can be helpful to decompose the residual stream into all these different communication channels, corresponding to paths through the model. > \cite{elhage2021mathematical}
-
 \section{Tensors}\label{sect_tensors}
 
 A \glossary{tensor} is a generalization of the concept of a vector that encompasses numbers, arrays of numbers, matrices (2d arrays of numbers), arrays of matrices, arrays of these arrays, etc. These more complex structures are increasingly common since the time of the deep learning revolution (section \extref{deep_revolution}). The basic idea is not just to work with vectors and matrices, but also arrays of matrices and even arrays of arrays of matrices. These have special nomenclature like ``volume''. In this section we cover the basics.
 
-% Array vs. set. Array implies ordering. Comp sci version of tuple.
 The \emph{rank} of a  tensor is the number of indices required to specify an entry in it.\footnote{This use of ``rank'' is common in neural network contexts and in libraries such as NumPy and PyTorch. In linear algebra the ``rank''  of a linear transformation is the dimension of its image.} These are also sometimes called ``n-dimensional arrays'' or ``n-d arrays'' (1d array, 2d array, etc.).\footnote{Note that the dimensionality of an array is the literal dimension of the object, like a vector is 1d and a matrix is 2d. This is not the same as the dimensionality of the space these objects live in. For example, $(1,2,1,0)$ is a point in a 4d space, but it is a 1d tensor or 1d array of numbers.} Here are some of the main types of tensor used with neural networks:
 
 \begin{itemize}
@@ -1106,7 +1092,7 @@ The \emph{rank} of a  tensor is the number of indices required to specify an ent
 \item A \textbf{vector} is a rank 1 tensor or 1d array because it takes one index to specify an entry in a vector, and the result is spread out in one dimension. The vector $(0,1,0)$ is a rank 1 tensor, because it takes one index to specify entries, but people usually just call it a vector. Vectors were discussed in much of this chapter, starting in section \ref{sect_vector}.
 \item A \textbf{matrix} is a rank 2 tensor or 2d array, because it takes two numbers to specify an entry (a row and column index), and the result is spread out in two dimensions. 
 \item A \textbf{volume} is an array of matrices. It is a rank 3 tensor or 3d array, because it takes 3 indices to specify an entry, and the result is spread out in three dimensions. The term ``volume'' is common but not completely standard, but is intuitive so we adopt it here. It can be visualized as a stack of matrices, or as a solid, something like a Rubik's cube or 3d chess board (see figure \ref{tensorVisualStyles}). A common use of volumes is to represent images, which requires several channels of 2d information, several ``copies'' of a pixel array. For example, an RGB color image that is 28 rows (height) by 28 columns (width) is represented by three matrices (red, green, and blue) of shape $28 \times 28$. Thus the whole image is represented by a tensor with shape $3 \times 28 \times 28$. These indices are referred to as depth or channel, height, and width. 
-\item A \textbf{batch of volumes} is an array of volumes. It is a rank 4 tensor or 4d array because it takes 4 indices to specify an entry. A set of RGB images is an example. We can visualize a 4d array as a set of volumes, as in the right panel of figure \ref{tensorTypes}. The word ``batch'' is used here because we are often dealing with sets or batches of inputs in a training dataset (see chapter \extref{ch_data_science}), in this case batches of RGB images, each of which is a volume with 3 channels. For example, if the images are $3 \times 28 \times 28$, then the batch of 100 images has shape $100 \times 3 \times 28 \times 28$. 
+\item A \textbf{batch of volumes} is an array of volumes. It is a rank 4 tensor or 4d array because it takes 4 indices to specify an entry. A set of RGB images is an example. We can visualize a 4d array as a set of volumes, as in the right panel of figure \ref{tensorTypes}. The word ``batch'' is used here because we are often dealing with sets or batches of inputs in a training dataset (see section \extref{generalization}), in this case batches of RGB images, each of which is a volume with 3 channels. For example, if the images are $3 \times 28 \times 28$, then the batch of 100 images has shape $100 \times 3 \times 28 \times 28$. 
 \end{itemize}
 
 Examples of each of these types of tensor are shown in figure \ref{tensorTypes}. More examples are in chapter \extref{ch_cnn}.
@@ -1134,9 +1120,6 @@ We can refer to the different indices for a tensor using standardized names in a
 % Much of the work in dealing with neural networks and neural net libraries is taking subsets of these tensors, slicing and indexing them, filtering them, and passing the right shaped thing from one place to another
 
 \section{Appendix: Vector Operations}\label{S:LinearAlgebraAppendix}
-
-% Organize into subsections?
-% Add matrix operations? Like adding and subtracting same-sized matrices
 
    Vectors are not just lists of numbers. They are members of \emph{vector 
 spaces}, which are abstract mathematical spaces that have an addition operation 
@@ -1293,7 +1276,6 @@ vector space to be a subspace of itself. The subset that consists of just the
 zero vector is a subspace. We will apply the concept of subspaces to the 
 neural networks in chapter \extref{ch_dst}. 
 
-% Scott would like to make some revisions around here
    The set of all linear combinations of a set of vectors is called the 
 \glossary{span} of the set of vectors. The span of a set of vectors forms a 
 subspace. If the span of a set of vectors is the whole vector space and any
@@ -1403,7 +1385,6 @@ For the feed-forward network in figure \ref{labelledNets}, we can begin with a m
    \right)
 \end{equation*}
 This is a ``block matrix'' containing two blocks of non-zero values (corresponding to the layers that are connected), and 7 blocks of zeros (corresponding to possible layer-to-layer weight matrices that don't exist for this network, e.g. a recurrent layer from the hidden layer to itself, or a direct layer from the input to the output  layer). 
-% Above add ``input'', ''hidden'', ''target'' layer names to "block portions" on left and top. If possible also add row and column labels
 
 \section{Exercises}\label{linear_algebra_exercises}
 
@@ -1576,6 +1557,16 @@ Repeating this process again with $(1,-2,-0.5)$ as input we get $(-1,-1,-1)$. Re
 \stepcounter{LinearAlgebraCounter}
 {\bf \theLinearAlgebraCounter.}  A feed-forward network has 4 input nodes, 6 hidden nodes, and 2 output nodes, with all-to-all connections between consecutive layers. Using the source-target convention, what are the shapes of its input-to-hidden and hidden-to-output weight matrices? How many weights does each matrix contain?
 {\bf Answer:} $4 \times 6$, with 24 weights, and $6 \times 2$, with 12 weights.
+\bigskip
+
+\noindent
+\stepcounter{LinearAlgebraCounter}
+{\bf \theLinearAlgebraCounter.}  What is the following matrix product?
+\[
+\begin{pmatrix}1 & 2 \\ 3 & 4\end{pmatrix}
+\begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix}
+\]
+{\bf Answer:} $\begin{pmatrix}2 & 1 \\ 4 & 3\end{pmatrix}$.
 \bigskip
 
 \noindent

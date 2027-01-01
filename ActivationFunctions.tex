@@ -27,7 +27,6 @@ network and just see what happens when you use these rules. Several neurally rea
 strength of the weight connecting the $j^{\rm th}$ node to the $k^{\rm th}$  node will be denoted by $w_{j,k}$. This notation is illustrated in figure \ref{F:simplenet1}. Activation $a_j$ of node $j$ is updated by first
 computing the \glossary{weighted input} to node $j$  (roughly: the weighted sum of activations from other incoming nodes) and then passing that value through an activation function denoted by $f$. The basic flow of operations is shown in figure \ref{F:simplenet1} (Right). In this section we discuss weighted inputs in more detail and then consider three of the most common forms for the activation function: threshold,
 linear, and sigmoid.
-% This is called a ``local field'' or ``activation potential'' by Haykin
 
 \begin{figure}[h]
 \centering
@@ -106,7 +105,6 @@ $\ell$ are set in the \emph{upper bound} and \emph{lower bound} fields of a neur
 
 \section{Threshold Activation Functions}
 
-%"hard limiter"?
    We begin with a simple activation function, the \glossary{threshold activation function} (it is also called a ``binary'' activation function, a ``step function'', or a
 ``Heaviside function'').\footnote{The term ``binary'' refers to the fact that the
 node can only take on one of two values. The term ``step function'' refers to the way the function appears when plotted (see figure \ref{activationFunctions}). The term ``Heaviside'' is a reference to Oliver Heaviside  who used these functions to study electrical circuits.}  These nodes can take on one of two values, an upper
@@ -136,9 +134,6 @@ the function's output jumps from the lower bound, $0$, to the upper bound,
 $1$.
 
 % For the special case where $u = 1$, $\ell = -1$, and $\theta = 0$, the function can (almost) be written using a sign or signum function: $a_k=\mbox{sign}(n_k)$. That is, the activation of the node is equal to the sign of its weighted input. If weighted is positive, the activation is 1, if it's negative, it's -1. However if the weighted inputs are 0, the activation is 0, producing a third possible output.
-
-% Note that the bias term can effectively translate the graph of the piecewise linear function left or right
-% See Haykin's discussion. It's an affine transform.
 
 \section{Linear Activation Functions}\label{S:linearact}
 
@@ -181,8 +176,7 @@ a_k = f(n_k) =
       \end{array}
 \right.
 \end{eqnarray*}
-ReLU has a number of useful properties that have made it extremely popular since the deep learning revolution of the 2010s (section \extref{deep_revolution}). To fully appreciate these advantages it helps to compare it to the piecewise linear activation function, which is in turn similar to the sigmoid activation function, discussed below. Piecewise linear and sigmoid activation functions are only really responsive to inputs between their upper and lower bounds. For large weighted inputs, they just max out at some number, like 1, limiting their expressive power. Whatever large input you throw at them, they always just output $1$. But ReLU can take on \emph{any} positive value, which gives it greater representational power. This in turn makes it more useful in training deep networks.\footnote{The derivative goes to 0 for large values of sigmoids, which prevents that node from contributing to learning due to the way errors are ``backpropagated.''  See chapter \extref{ch_lms_backprop} and the discussion of vanishing gradients. Also, the derivative is $0$ for $n_k \leq 0$, and $1$ otherwise, except at $0$ (the point of non-differentiability), where the derivative is not defined.  A helpful discussion from Leo Dirac that outlines other virtues of ReLU is here: \weburl{https://youtu.be/S27pHKBEp30?t=1165}. }  On the other hand, the clipping at $0$ is nice, because it maintains a nonlinearity (many layers of unclipped linear nodes are mathematically equivalent to one layer of linear nodes, so additional layers don't help). The clipping also removes all negative activations, making overall activation in a large network more sparse, so that different inputs produce nicely distinct activation patterns. In fact, multiple varieties of ReLU function are now available, in particular ``GeLU'', which allows some representation of negative values, is also easy to compute, and has a well-defined derivative for every weighted input.  In Simbrain, a ReLU unit can be approximated with a linear activation function whose \emph{lower bound} is 0 and whose \emph{upper bound} is a large number.
-% RELU helps with vanishing gradient (forward ref to supevised recurrent) because we are not multiplying sigmoid "squashed" numbers by each other, like .5 * .3, which get smaller and smaller.
+ReLU has a number of useful properties that have made it extremely popular since the deep learning revolution of the 2010s (section \extref{deep_revolution}). To fully appreciate these advantages it helps to compare it to the piecewise linear activation function, which is in turn similar to the sigmoid activation function, discussed below. Piecewise linear and sigmoid activation functions are only really responsive to inputs between their upper and lower bounds. For large weighted inputs, they just max out at some number, like 1, limiting their expressive power. Whatever large input you throw at them, they always just output $1$. But ReLU can take on \emph{any} positive value, which gives it greater representational power. This in turn makes it more useful in training deep networks.\footnote{The derivative goes to 0 for large values of sigmoids, which prevents that node from contributing to learning due to the way errors are ``backpropagated.''  See chapter \extref{ch_lms_backprop} on backpropagation and section \extref{supervisedRecurrentLimitations} on vanishing gradients. Also, the derivative is $0$ for $n_k \leq 0$, and $1$ otherwise, except at $0$ (the point of non-differentiability), where the derivative is not defined.  A helpful discussion from Leo Dirac that outlines other virtues of ReLU is here: \weburl{https://youtu.be/S27pHKBEp30?t=1165}. }  On the other hand, the clipping at $0$ is nice, because it maintains a nonlinearity (many layers of unclipped linear nodes are mathematically equivalent to one layer of linear nodes, so additional layers don't help). The clipping also removes all negative activations, making overall activation in a large network more sparse, so that different inputs produce nicely distinct activation patterns. In fact, multiple varieties of ReLU function are now available, in particular ``GeLU'', which allows some representation of negative values, is also easy to compute, and has a well-defined derivative for every weighted input.  In Simbrain, a ReLU unit can be approximated with a linear activation function whose \emph{lower bound} is 0 and whose \emph{upper bound} is a large number.
 
 \section{Sigmoid Activation Functions}
 
@@ -205,8 +199,6 @@ computed:
 a_k = f(n_k) = \frac{1}{1+e^{-4\, m\, n_k}}
 \end{eqnarray*}
 (Note that this version of the function incorporates a slope parameter $m$ but not an adjustable upper or lower value. Adding $u$ and $\ell$ parameters would make the function even more complex). This version of the sigmoid function is often called a ``logistic function.''  There are other versions of the sigmoid function, for example, one based on the arctangent function from trigonometry, and another based on the hyperbolic tangent function.\footnote{In Simbrain this function is captured by the ``Sigmoidal (Discrete)'' update rule. Different implementations of the function can be selected within Simbrain.}
-% The 4 is there so that the derivative ends up being m
-% logit function.... inverse of logistic?  Shows in logistic regression. All that stuff with link functions and generalized linear model might be worth mentioning here.
 
 In general, we need three values to specify a sigmoid function. We
 need its upper bound, $u$, its lower bound, $\ell$, and a positive slope, $m$.
