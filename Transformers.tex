@@ -401,9 +401,13 @@ How does the model know when to stop and let you talk? The context window
 contains more than the words you see. It also contains \emph{special tokens},
 which are usually hidden in a chat interface. Special tokens mark the start of
 a document, the start and end of each turn, who is speaking (the user, the
-model, or the system), and other structure such as requests to use tools. When
-the model generates an end-of-turn token, the software running the model (often
-called a \emph{harness}) stops generating, displays the response, and waits for
+model, or the system), and other structure such as requests to use tools.
+
+These tokens are read and written by a \glossary{harness}, the software that
+surrounds a model and connects it to users, tools, and other resources. The model
+itself only predicts next tokens. The harness runs the recursive trick and decides
+what goes in the context. When
+the model generates an end-of-turn token, the harness stops generating, displays the response, and waits for
 your next message. It then wraps your message in the appropriate special tokens,
 appends it to the context, and starts the recursive trick again. Chat models
 learn to use these tokens during fine-tuning (section \ref{internetese}), which

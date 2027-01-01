@@ -101,7 +101,7 @@ Do not make things up.
 
 This sets the whole tone of a conversation.  So when you query the system ``Tell me about the history of Bulgaria'', what is
 actually sent in to the neural network is the whole system prompt plus your
-user prompt.\footnote{In the Simbrain simulation \simref{Language $>$ (Beta) Pretrained language model (LFM2.5)}, all the tokens in the model's context window are visible, including the system prompt and other tokens usually hidden in a chat.}
+user prompt, along with some special tokens (section \ref{specialTokens}).
 % \footnote{As well as other information that distinguishes you from the system. Much of this is hidden. The mechanics of this is handled via special tokens and other structures. For a sense of how this works search ``chatml'', which is ChatGPT's markup language.}
 % User prompts can ``prime'' the model to act in particular ways, even
 % overriding system-level instructions (as seen in jailbreaks).
@@ -189,8 +189,12 @@ them during fine-tuning, by being trained on many conversations written in this
 format. It learns, for example, that after \texttt{<|im\_start|>assistant} it
 should write a reply and then produce \texttt{<|im\_end|>}.
 
-Special tokens are what allow the network to be embedded in a larger piece of
-software, the harness (section \extref{recursiveTrick}). The harness formats the conversation
+A \glossary{harness} (section \extref{recursiveTrick}) is everything in an LLM-based
+system other than the model itself. This includes the code that runs the model in a loop, manages its
+context, and carries out its tool calls.\footnote{This is sometimes
+summarized as ``Agent = Model + Harness''. See
+\weburl{https://www.langchain.com/blog/the-anatomy-of-an-agent-harness}. Usage
+varies, and related terms include ``scaffold'' and ``wrapper''.} The harness formats the conversation
 using the chat template, runs the recursive trick, and watches what the model
 produces. When the model produces \texttt{<|im\_end|>}, the harness stops
 generating, shows the reply without the special tokens, and waits for the user.
@@ -198,9 +202,12 @@ When the model produces a tool call, the harness runs the tool and appends the
 result, wrapped in its own special tokens, to the context. The network itself
 only ever predicts next tokens. Turn taking, the hidden system prompt, and the
 use of tools are all handled by the harness reading and writing special
-tokens.\footnote{In the Simbrain simulation
-\simref{Language $>$ (Beta) Pretrained language model (LFM2.5)}, a color theme can be used to
-distinguish user text, model text, system text, and tool activity.}
+tokens.\footnote{These tokens can be explored in the Simbrain simulation
+\simref{Language $>$ (Beta) Pretrained language model (LFM2.5)}, which runs a model
+in the format shown above. Every token in the context window is visible and can be
+edited, including the special tokens. A color theme
+distinguishes user text, model text, system text, and tool activity, and a simple
+clock tool can be turned on to see a tool call and its result.}
 
 There is a cognitive science analog here. Minsky argued that the mind is a
 ``society'' of many simpler agents \cite{minsky1986society}, and Marcus
