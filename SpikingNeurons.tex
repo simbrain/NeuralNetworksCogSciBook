@@ -2,8 +2,6 @@
 \chapterauthor{Zo\"e Tosi,  Jeff Yoshimi}
 
 % Discuss raster plots in Simbrain
-% Add glossary items
-% Some kind of overview paragraph for the chapter
 % When Simbrain 4 comes out, integrate with the new material and documentation there
 % Either broaden out to a computational neuroscience chapter, or add an additional comp neuro chapter
 
@@ -67,7 +65,6 @@ The spiking threshold model is the simplest of all spiking models. In fact it is
 	\end{cases}
 \end{eqnarray*}
 
-% Cohere with activation function chapter
 Here $r$ is the activation value of the neuron, which takes on a discrete value of 1 or 0 based on the output of the Heaviside function ($\Theta(x)$) for the net input of the neuron (the sum of the outputs of neurons $i$ projecting onto $j$). Here we have parameterized the Heaviside function, which typically is 1 for values greater than or equal to 0 and 0 otherwise such that the argument passed to it (the net input in this case) must exceed a specified threshold for activation, $\theta$. Models using these neurons are the simplest of all spiking models and typically are not simulated continuously in time---instead being simulated by discrete iterations. This implies that networks composed of these neurons typically do not have dynamic synapses and instead in many ways closely resemble a typical ANN architecture.
 
 \subsection{Linear Integrate-and-Fire}
@@ -111,7 +108,6 @@ Or in closed form:
 q_{ij}(t) = \sum_{t^n_i < t} w_{ij}e^{-(t-t^n_i-\tau_{dly})/\tau_{psr}}
 \end{equation*}
 
-% Move up post-synaptic response and make sure it is clearly defined.
 Here $q$ is the post-synaptic response: the value at each synapse, which the post-synaptic neuron $j$ sums over to determine the total current from synaptic responses. $\tau_{psr}$ is the time constant of the exponential decay, $w_{ij}$ is the weight of the synapse connecting neurons $i$ and $j$. $t$ is current time while $t^n_i$ is the time of spike $n$ at neuron $i$ and $\tau_{dly}$ is the time-delay over the synapse. Lastly $\delta$ is the Dirac-delta function. This function is commonly used to represent spikes in continuous time systems, it is a function that is zero at all points on $[-\infty, \infty]$ except 0 where it is infinite. Thus its integral $\int_{-\infty}^{\infty} \delta(x)dx \;=\; 1$. This corresponds to a convolutional instantaneous jump and decay since the result of the application of this differential equation on the entire spike train of neuron $i$, $(n=1,...,N; t^n_i)$ is equivalent to the convolution of that spike train with an exponential kernel with a time constant of $\tau_{psr}$. This isn't always (nor does it have to be) treated as a convolution however and a maximum post-synaptic response: $q_{max}$ can be established if so desired.
 
 The instantaneous rise in post-synaptic response is not particularly realistic, since it takes some time for neurotrasmitter release to fully activate (not every synaptic vesicle is filled and touching the cell membrane ready for release after all). Thus there exist formalisms for modeling both the rise and the decay of a post-synaptic response. The simplest of these is the \emph{rise and decay} or \emph{alpha function}, which models both rise and decay using the same time constant. Having the same same time constant for both rise and decay is not particularly realistic, but it is also not an unreasonable approximation, and provides more realism than the instantaneous jump and decay function.
@@ -143,11 +139,9 @@ Here all variables are the same as in the previous section. Notice that we will 
 
 \subsection{Spike-Timing-Dependent Plasticity (STDP)}
 
-% Add extref to hebb
 Spike-Timing-Dependent Plasticity (STDP) is to spiking neurons what Hebbian learning is to continuous-valued nodes in a traditional artificial neural network. It is a mechanism for altering the strength of synaptic connections in a (typically) temporally asymmetric way such that certain pairings of spike times result in a change of the strength of a synapse. STDP or some variation thereof is believed to be a key component of a group of mechanisms underlying memory, learning, and information processing in the brain. It is believed to play a key role in the development and maintenance of the specific synaptic structure of neural circuits.
-% Add an intuitive discussion of STDP, the anti-causal stuff
 
- A Hebbian version of STDP is such that a spike in the pre-synaptic cell that temporally precedes a spike in the post-synaptic cell leads to a strengthening of the synapse while a spike in the post-synaptic cell which precedes a spike in the pre-synaptic cell leads to a weakening of the synapse. The former is known as \textbf{Long-Term Potentiation (LTP)} while the latter is referred to as \textbf{Long-Term Depression (LTD)}. This sort of relationship acts to create or reinforce positive temporal correlations between two neurons (at least in the case that the pre-synaptic cell is excitatory). However, STDP is not always Hebbian and can take on other forms. The  \textbf{STDP Window} is a function that takes as input the difference in spike times between a pre- and post-synaptic cell and outputs the change in the strength of the synapse connecting them. The familiar Hebbian window is the most common as it is ubiquitous among connections between two excitatory cells (which make up ~80\% of any given neuronal population in cortex). More exotic windows (of which there are many) are typically found at synapses where one or both of the cells involved are inhibitory. %(see \ref{sec:iSTDP} for a more detailed account).
+ A Hebbian version of STDP is such that a spike in the pre-synaptic cell that temporally precedes a spike in the post-synaptic cell leads to a strengthening of the synapse while a spike in the post-synaptic cell which precedes a spike in the pre-synaptic cell leads to a weakening of the synapse. The former is known as \textbf{Long-Term Potentiation (LTP)} while the latter is referred to as \textbf{Long-Term Depression (LTD)}. This sort of relationship acts to create or reinforce positive temporal correlations between two neurons (at least in the case that the pre-synaptic cell is excitatory). However, STDP is not always Hebbian and can take on other forms. The  \textbf{STDP Window} is a function that takes as input the difference in spike times between a pre- and post-synaptic cell and outputs the change in the strength of the synapse connecting them. The familiar Hebbian window is the most common as it is ubiquitous among connections between two excitatory cells (which make up about 80\% of any given neuronal population in cortex). More exotic windows (of which there are many) are typically found at synapses where one or both of the cells involved are inhibitory. %(see \ref{sec:iSTDP} for a more detailed account).
 
 \begin{figure} [h]
 \centering

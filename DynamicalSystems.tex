@@ -7,7 +7,6 @@ A \glossary{dynamical system} is a rule that says how a system changes its state
 Dynamical systems theory provides a formal, mathematical way to both analyze and visualize processes in neural networks (especially recurrent networks). Think of it this way: it's one thing to run a neural network in Simbrain and see a bunch of colors changing, or to look at a set of equations describing a neural network. But in these cases it's hard to say much about what exactly is happening in the network. However, when we use dynamical systems theory to describe and visualize that same neural network, suddenly we can see things that were previously invisible. We might find that no matter what state we initialize a network to, when we run it, it always ends up settling into just one of two possible states. Or we might find that it oscillates in one of three possible oscillatory patterns. These are things we can clearly see in a dynamical systems analysis that would otherwise be hidden from us. As examples of this kind of visualization see figures \ref{F:stateSpaceParts}, \ref{F:hopfieldStateSpace}, \ref{F:pendulumStateSpace}, \ref{F:chaoticStateSpace}, and \ref{F:attractorsRepellers} below.
 
 Dynamical systems theory is useful across all the domains of neural network theory. In connectionist models,  memories can be thought of as stable states or attractors in a recurrent network (that is, states which the system tends to go to over time), which can be visualized as points in an activation space. Pattern completion---e.g. seeing part of a picture and then imagining the missing part---can be understood as an initial state of a system settling into an attractor (see chapter \extref{ch_unsupervised_recurrent}). Learning in general can be understood as a dynamical process on the weight space of a network. More generally, connectionist theorists have thought of cognition as unfolding in a high-dimensional activation space, and learning as unfolding in an even higher-dimensional weight space. In computational neuroscience low-level models of individual neurons are dynamical systems models, which describe how ion concentrations (e.g. calcium and sodium), spike-rate adaptation, and other more abstract quantities change in time (see chapter \extref{ch_spiking}). In machine learning, recurrent networks are trained to reproduce dynamical sequences of data, and can generalize from existing data to new data: this kind of network can be trained to generate paintings in the style of a particular painter, or speech in the style of a particular speaker (see chapter \extref{ch_supervised_recurrent}). There is also a body of theoretical work showing that neural networks can approximate any continuous dynamical system with arbitrary precision \cite{funahashi1993approximation}. This suggests that the human brain has a great deal of flexibility in the kinds of behaviors and processes it could in principle produce.
-% More citations
 % Smolensky. Occurrent vs. passive knowledge. Schemata
 
 \section{Basic Concepts}
@@ -15,7 +14,6 @@ Dynamical systems theory is useful across all the domains of neural network theo
 In this section, we introduce the basic concepts of dynamical systems theory and show
 how they can be used to study neural networks.
 
-% Image below the point shown is not above the line. Simple fix.
 \begin{figure}[h]
 \centering
 \accessibleimage[scale=.45]{./images/StateSpaceParts.png}{Phase portrait in a square two-dimensional state space. Arrows trace several orbits from initial conditions toward one central attracting fixed point.}
@@ -42,8 +40,8 @@ The state of the network in figure \ref{F:hopfieldStateSpace} is $(-.8,.8)$, whi
 \centering
 \raisebox{-0.5\height}{\accessibleimage[scale=.2]{./images/HopfieldNetAttractor.png}{Two-node recurrent Hopfield network. A blue node with activation minus point eight connects reciprocally to a red node with activation point eight.}}
 \hspace*{1in}
-\raisebox{-0.5\height}{\accessibleimage[scale=.6]{./images/HopfieldPortrait.png}{Phase portrait for the two-node Hopfield network. Orbits curve toward two attractors near minus point eight, point eight and point eight, minus point eight, while the origin is a saddle point.}}
-\caption[Left: Simbrain screenshot; Right: Jeff Yoshimi.]{A 2-node recurrent network (left) and its phase portrait (right). The phase portrait has two fixed point attractors at $(-.8,.8)$ and $(.8,-.8)$, each with its own basin of attraction. There is a fixed point at the origin $(0,0)$ which is attracting in one direction but repelling in the other (a ``saddle-node''). This is a Hopfield network that was trained using a variant of the Hebb rule. The network stores two memories, corresponding to the two attractors.}
+\raisebox{-0.5\height}{\accessibleimage[scale=.6]{./images/HopfieldPortrait.png}{Phase portrait for the two-node Hopfield network. Orbits curve toward two attractors near minus point six, point six and point six, minus point six, while the origin is a saddle point.}}
+\caption[Left: Simbrain screenshot; Right: Jeff Yoshimi.]{A 2-node recurrent network (left) and its phase portrait (right). The phase portrait has two fixed point attractors at approximately $(-.6,.6)$ and $(.6,-.6)$, each with its own basin of attraction. There is a fixed point at the origin $(0,0)$ which is attracting in one direction but repelling in the other (a ``saddle point''). This is a Hopfield network that was trained using a variant of the Hebb rule. The network stores two memories, corresponding to the two attractors.}
 \label{F:hopfieldStateSpace}
 \end{figure}
 
@@ -240,7 +238,6 @@ further property known as ``topological transitivity'' which is a concept we
 will not go into here. Fixed points and periodic orbits do have this property
 so this definition suffices for them.}  Perturb a system from a repelling state and it will begin to move away from that state. These are also known as ``unstable'' states. A chair or coin resting right on its edge, or a marble balanced precisely at the top of an upside-down bowl, is in a repelling state: move these systems a tiny bit away from their current state and they will go away from that state. Because of this, it is hard to observe systems in repelling states.
 
-% Perhaps in a footnote introduce the concept of a gradient dynamical system and a potential or energy function, and how in that case the hill and valley metaphor becomes literal.
 When a system has multiple attractors, we can associate each attractor with a \glossary{basin of attraction}, which is the set of all states that tend towards a
 given attractor. This is useful because we can then partition a state space into basins, one for each attractor. If you start a system off anywhere in the basin of attraction for an attractor eventually it must end up on or very close to that attractor.
 We can think of basins of attraction using a ``hill-and-valley'' metaphor  (see
@@ -250,7 +247,6 @@ whose position marks the current state of the system. The marble rolls down
 along a path (orbit) in the valley that it starts out in. The attractor in
 this metaphor is the point at the very bottom of the valley that the marble
 comes to rest at and the whole valley is its basin of attraction. The state space in figure \ref{F:hopfieldStateSpace} has two attractors with two basins of attraction.
-% Talk about basin boundaries, separatrices, etc.
 % Generated by scripts/figures/plot_basins.py
 \begin{figure}[h]
 \centering
@@ -260,7 +256,6 @@ metaphor. Below the landscape is the state space itself, divided into four basin
 \label{F:basins}
 \end{figure}
 
-% Also known as association memory / content addressable memories
 As we discuss further in chapter \extref{ch_unsupervised_recurrent}, attractors of recurrent networks can be thought of as memories in some connectionist models. If a network of this kind has 20  attractors, we can think of it as having 20 memories. Recalling a memory corresponds to setting the system in an initial state and letting it settle into the attractor of whatever basin of attraction it began in. Learning new memories corresponds to modifying the weights of the network to acquire new attractors. A related  example is perceptual completion. Perceptual completion is when you see part
 of a picture and ``fill in'' the rest in your imagination. We can think of
 the state of seeing only part of the picture as being an initial condition in a
