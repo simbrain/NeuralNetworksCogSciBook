@@ -104,6 +104,8 @@ just format-glossary
 
 - Figures drawn by script live in `scripts/figures/` and write SVG, PDF, and PNG to `images/`. Use grayscale unless color adds information, light gray grid lines, normal-weight labels, and the minimum labels needed. The scripts share this style, and the code that saves to `images/`, through `scripts/figures/figure_style.py`; line-art objects such as apples and brains are in `scripts/figures/line_art.py`.
 
+- Draft figures and galleries go in `figure_drafts/`, which is gitignored. When a figure is approved, move its script to `scripts/figures/` and its output to `images/`.
+
 - For code and file-name references use `\code{}` (defined in `BookMacros.tex`), e.g. `\code{README.md}`.
 
 - For hyperlinks use `\weburl`

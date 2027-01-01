@@ -22,3 +22,5 @@ GradNN.tex
 *~
 # SyncTeX temporary files
 *.synctex(busy)
+# Draft figures and galleries (local only)
+/figure_drafts/
