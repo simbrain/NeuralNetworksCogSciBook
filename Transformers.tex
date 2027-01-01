@@ -8,8 +8,6 @@
 
 % The growing context window thing is what happens in principle, but in practice a fixed size is used and allocated in memory. The max context window size is used. Flash attention optimizes this somehow. Get clear on how this works.
 
-% Link to Simbrain demo somehow
-
 % One residual stream, or one per token. See Piere's way of saying all this with a stream per token. Also his discussion in the paper with Queloz brings out a great deal of granularity missing here.
 
 % In what sense did we "build a thing we don't understand"? Well, we can't point at a working transformer and say "this is the language circuit",  "this is the syntax circuit." We can't actually tell you down to the wiring how it accomplishes what it does. Where is San Francisco stored and how is it called up and put together with knowledge about dancing in answering a question about dance studios in SF?
@@ -220,7 +218,6 @@ Tokens and a model's vocabulary can be seen in the Simbrain simulation
 \extref{ch_word_embeddings}, we will vacillate between ``token'', which is more
 accurate, and ``word'', which is more intuitive.}
 
-% What is actually done is that multiple training examples are created from a given piece of text. We slide this window across the entire sequence so that each token predicts the one that follows it.
 Each sequence of tokens in the training text is used to predict the token that follows it.
 LLMs like GPT take \emph{any passage of text} and convert it into a labeled
 dataset that can be used to train a neural network, by predicting each next
@@ -303,9 +300,6 @@ Each token in the stack of token embeddings sent to the network is processed sep
 % We can picture the residual stream as a big shared whiteboard that every
 % head can read from and write to.
 
-% \footnote{This idea is illustrated in section \extref{wordEmbeddingMatrix},
-% where it was described as a ``token embedding matrix''.}
-
 % Tim feedback: positional feedback happens too fast.  A mystery is thrown at
 % the reader. Take time and unpack. To make it clear concretely what happens,
 % see the picture I made (positionalEncoding.png). Clarify position is position
@@ -341,9 +335,6 @@ about generative AI as ``next-word prediction'' machines, you may have
 sometimes wondered how such complicated things can happen when all these models
 do is predict next words.
 
-% More discussion of special tokens like end-of-sequence is probably needed,
-% and maybe further up. The network itself is feedforward, but its interaction
-% with an environment is recursive.
 The answer is what we can call the ``recursive trick'': take the network's
 output, append it to the input, and feed the result back in. Then repeat.
 That's it! We feed the network a sequence of tokens, and it predicts the next
@@ -353,8 +344,6 @@ used to generate unending sequences of text from any prompt. The prompt is our i
 then answers are generated using the recursive trick. Text will continue to be
 generated until a special end-of-sequence token is reached (in a chat, an
 end-of-turn token).
-%\footnote{For more on the post-training that enables ChatGPT and other frontier models to carry on a conversation with a human-like persona, see \extref{ch_ai_alignment}.}
-% Also RLAIF — Reinforcement Learning from AI Feedback
 
 Suppose, for example, we want to ask a network ``hello how are you?'' The input
 to the network is the whole sequence (``hello'', ``how'', ``are'', ``you'',
@@ -670,7 +659,6 @@ also means that we can think in a more algorithmic or symbolic way about what
 is happening in the network, with representations being shuffled and moved
 around and erased, in a nod to older views of classical AI (we return to
 this topic in section \extref{llmPhilosophy}).}
-% A bus on a computer is a metaphor that might help some more computer literature types, but they might not need as much help to begin with
 
 \subsection{Representational Depth and Width Revisited}\label{depthWidthRevisited}
 

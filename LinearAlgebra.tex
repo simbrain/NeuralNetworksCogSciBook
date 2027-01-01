@@ -10,8 +10,6 @@ emphasis on how they can be applied to the study of neural networks.\footnote{An
 
 Linear algebra also facilitates a powerful geometric framework for \emph{visualizing} the structure and dynamics of a neural network. The properties of a set of inputs and whether they can be properly classified is an example of something that is more intuitively understandable when the input vectors are visualized as points in a space. The framework of linear algebra makes it possible to visualize the changing activations of a set of nodes, or the changing strengths of a set of weights, as a moving point in a space. This approach to thinking about neural networks uses \emph{dynamical systems theory}, discussed in chapter \extref{ch_dst}, and can be used to conceptualize many features of neural network models in an intuitive way.\footnote{For a quick demonstration of this way of visualizing network dynamics, try the Simbrain simulations under \simref{Recurrent networks}. The dynamics of the network is visible in the projection component.}
 
-% A lot of work goes into matrix product, a lot of setup, just setting up graphical conventions. This is consistent with the book and the simbrain approach. Extra work into how to be able to visualize activation flow.
-
 \section{Vectors and Vector Spaces}\label{sect_vector}
 
     Linear algebra is the study of vector spaces. Vector spaces are abstract
@@ -208,8 +206,6 @@ Some of these weight vectors have 2 components, some have 3 components. Of cours
 \section{Dimensionality Reduction}
 \label{S:dimred}
 
-% Mention \weburl{http://hisee.sourceforge.net/about.html}.
-
 Imagine being given these three points in a 6-dimensional space:
 \[
 \begin{aligned}
@@ -255,7 +251,6 @@ familiar with projections insofar as we have seen globes, which are 3-dimensiona
 various regions in 3-dimensional space can be seen by just looking at a 2-dimensional map. For example, in a standard Mercator projection of the Earth 
 (figure \ref{Mercator}), Antarctica and Greenland look huge, and things are 
 especially distorted at the two poles, farthest away from the equator.
-%Metrically the continents are different but you can tell which is which by the shape (book?)
 
 \begin{figure}[h]
 \centering
@@ -274,8 +269,6 @@ projection method for making maps of the Earth.}
 % The Mercator projection maps the Earth's surace to an infinite strip. It is
 % not a radial projection from the center of the Earth, through the Earth, to
 % the surrounding cylinder. There are websites that say otherwise but they are wrong.
-
-% For next pass (jeff). Topology is preserved. Distances are not (see Greenland). Abstractly: topology is preserved, but not the metric.
 
    We can still use the projection to get a sense of the layout of the Earth. 
 How are we able to do this?  One reason is that certain {\em topological} 
@@ -359,9 +352,6 @@ example
  1 \cdot 1 \,+\, 1 \cdot 1 \,+\,  1 \cdot 1 \,+\, 1 \cdot 1 \,+\, 1 \cdot 1 = 5
 \end{align*}
 
-% dot product of a and b is norm or length of a times length of projection or shadow of on b
-% cosine similarity is the exact same but we've normalize both vectors
-
 The sign of the dot product tells us whether two vectors are pointing in the same direction, opposite directions, or are at right angles to or \glossary{orthogonal} to one another (see figure \ref{dotProductDirections}).\footnote{A useful interactive visualization of the dot product that can be used to confirm these ideas is available at \weburl{http://www.falstad.com/dotproduct/}.} If the dot product of $\textbf{u}$ and $\textbf{v}$ is greater than 0, then $\textbf{u}$ and $\textbf{v}$ are pointing ``in the same general direction'' in the sense the angle between them is less than 90 degrees.  If the dot product of $\textbf{u}$ and $\textbf{v}$ is less than 0, then $\textbf{u}$ and $\textbf{v}$ are pointing ``in the opposite general direction'' in the sense the angle between them is more than 90 degrees. When the dot product of two non-zero vectors $\textbf{u}$ and $\textbf{v}$ is 0, they are orthogonal (perpendicular) to each other: the angle between them is exactly 90 degrees.\footnote{They must be non-zero because the product of any vector with the zero vector (the vector whose components are all $0$) is $0$. Moreover, if at least one of them is the zero vector, there is no meaning to the idea that there is an angle between them.} It might be hard to tell right away that the vectors $(2,-1,1,-3,1,1)$, and $(1,2,3,1,1,-1)$ are orthogonal to each other, but a quick calculation
 shows us that it is true:
 \[
@@ -419,7 +409,6 @@ The process of normalizing a vector involves rescaling it so that its norm is 1 
 \label{normalizeVectors}
 \end{figure}
 
-% We are doing the same thing, taking the norm, but this time for the difference vector. See appendix
 Using the norm we can define the Euclidean distance between any pair of vectors as the norm of the difference between them (vector subtraction is defined in the appendix, but basically just involves subtracting corresponding components of a pair of vectors). That is, the distance between a pair of vectors
 \begin{equation*}
 \mathbf{x} = (x_1, x_2, \ldots, x_n), \qquad
@@ -524,8 +513,6 @@ processing, especially in applications such as document similarity and
 information retrieval (see chapter \extref{ch_word_embeddings}). This is 
 because it can compare the direction of two high-dimensional vectors independently
 of their magnitude. 
-% In a sense it captures similarity in content rather than  length or scale.
-% Last point should be front-loaded a bit?
 
    Two other measures that can be used to compare vectors are \textbf{covariance} and \textbf{correlation}. While dot product and cosine similarity are often used to compare activation vectors and input vectors in neural networks, covariance and correlation are more often used to compare sequences of values for two variables, for example, values in two columns of a table of input data. Recall from chapter \extref{ch_data_science} that tables 
 are commonly used in neural networks and the columns often describe some
@@ -552,7 +539,6 @@ similarity are more row oriented, and correlation and covariance are more
 column oriented.
 
 % Tighten up a bit and make it clear the first column is id column. Also maybe hint at the idea that u and v are variables for rows and x and y for columns, at least in this section
-% Integrate this: There are two main ways to think geometrically about the numbers in this table. One way is to let the ordered pairs of heights and weight in the five rows of  the table be the coordinates of five points in $\real^2$. 
    
 Covariance and correlation measure how 
 closely the values for two variables vary together about each of their respective means. 
@@ -749,8 +735,6 @@ exist in vector spaces called ``matrix spaces''). However, it will be easier for
 
 We adopt the convention of writing matrices using boldface uppercase letters, for example $\mathbf{W}$ or $\mathbf{R}$. By contrast, non-boldface, italic lowercase letters are reserved for entries in a matrix, and subscripts indicate which row and column. For example $w_{2,3}$ could be the scalar at the second row and third column of a $2 \times 3$ matrix $\mathbf{W}$.\footnote{In physics and mathematics it would be more conventional to use uppercase letters like $W_{2,3}$ of the matrix $\mathbf{W}$ for this purpose, but we here follow more standard conventions in discussions of neural networks.} In the matrix above, for example, $w_{1,3} = 7 $.
 
-% Put a bit of emphasis on how they are the processing elements, more so than the activations being processed 
-
 Matrices are often used to represent the weights of a network. This facilitates a compact way of describing many of the computations involved in updating a neural network. The weights of a neural network can be represented by a matrix by labeling the rows and columns of a neural network with indices $1,\dots,n$ for rows, and $1,\dots,m$ for columns. Then we can represent the strength of a weight from node $j$ to node $k$ as the value in the $j^{th}$ row and $k^{th}$ column of a weight matrix. This ``source-target'' representation is one of several ways to represent weights with matrices (the other ``target-source'' way is discussed in section \ref{targetSource}).
 
 We first consider weight layers in feed-forward networks. Each weight layer of a feed-forward network can be represented by its own weight matrix $\textbf{W}_{i,j}$ where $i$ is the source node layer and $j$ is the target layer. For example, $\textbf{W}_{1,2}$ or $\textbf{W}_{input,hidden}$ is the matrix connecting the input node layer to the hidden node layer on the left of figure \ref{labelledNets}. That weight matrix is also shown in the table below (left), where the column and row headings are shown in bold text and match the node labels in \ref{labelledNets}. Notice that there are as many rows as input neurons and as many columns as hidden layer neurons, consistently with the source-target format (in fact you can think of the inputs as entering the table on the left and exiting on the top; see figure \ref{sourceTargetConvention}). For example, the weight $w_{2,4}$ from node 2 in the input layer to node 4 in the hidden layer is in the row labeled 2 and the column labeled 4: -1. On the right is a more standard matrix representation of $\textbf{W}_{1,2}$.
@@ -860,14 +844,10 @@ Figure \ref{sparseRecurrent} shows another example, that shows what we do when s
 
 % Change refs below to refs to the table
 In the special case where most of the entries in a weight matrix are $0$, the matrix is called a \glossary{sparse matrix}. The matrix representing the weights in figure \ref{sparseRecurrent} is sparse. A sparse matrix is contrasted with a dense matrix, where most of the entries are non-zero. Really these are two ends of a continuum described by a number called \glossary{sparsity}, which ranges from $0$ to $1$, and where higher values are more sparse. The sparsity of a matrix is obtained by counting how many zero entries the matrix has and dividing by the total number of entries. If all of the matrix entries are $0$ then the sparsity of the matrix is $1$. If half of the entries are $0$ then the sparsity is $.5$. If none of the matrix entries are $0$ then the sparsity of the matrix is $0$. The matrix in the table above has $16$ entries, $12$ of which are $0$, so its sparsity is $12/16 = 3/4 = .75$. Sparse weight matrices represent sparsely connected networks, where only a few of the possible connections between relevant nodes exist (recall that a matrix representation of a network uses $0$ to represent the absence of a connection). Dense matrices are used to represent densely connected networks. The word ``dense connection'' or ``dense weight layer'' in this context often implies a sparsity of $0$, that is, an ``all-to-all'' or ``fully connected'' set of weights between relevant nodes.
-% Think about whether some clarification about feed-forward and recurrent weight layers is needed
 
 \section{Matrix Multiplication (Part 1)}\label{matrixProduct1}
 
 % See "by hand" lectures Tom Yeh.
-% Nice pics and walk through here: https://e2eml.school/transformers.html
-% To get to the next belt level, you have to deal with this kind of thing, and so train your brain to deal with it.
-% Note there are other reps too, like the points in a space rep.
 
 The matrix product, or matrix multiplication (and its generalization, the tensor product) is at the heart of a great deal of the mathematics of neural networks. There is nothing fundamentally difficult about this operation: it is just a combination of multiplying and adding entries. However, it is not easy to master, because various entries of a pair of matrices must be held in memory, multiplied and added, and then ``written out'' in a specific way. It's quite easy to lose track. So as we go we will also develop a graphical way to think about it, which connects the operation to the picture of activations flowing from node to node.
 
@@ -931,7 +911,6 @@ We can then multiply the hidden unit vector by the hidden-to-output weight matri
 
 \subsection{Recurrent Networks}
 
-% 1,2 as input confusing because it overlaps indices in video. Change?
 We can do the same kind of thing with the sparse recurrent network in figure \ref{sparseRecurrent}, but in this case we will be determining its activations at successive time steps. This is because with a recurrent network, the output can always be fed right back into the network as input, which gives these networks their dynamic properties. Let the weight matrix be $\textbf{W}_{r}$. Then a sequence of activation vectors $\textbf{a}(1), \textbf{a}(2), \textbf{a}(3), \dots$ (with time in parentheses) is given by $\textbf{a}(2) = \textbf{a}(1) \textbf{W}_{r}$, $\textbf{a}(3) = \textbf{a}(2) \textbf{W}_{r}$, etc. 
 
 Suppose we have activated node 2 and we start iterating. We get the activation vector at time 2 by multiplying the initial activation vector by the weight matrix:
@@ -961,7 +940,6 @@ You can easily set this up in Simbrain and confirm this is what happens. We will
 \subsection{The Target-Source Convention and Left Multiplication}\label{targetSource}
 
 Weight matrices can also be written in a ``target-source'' format, where we swap indices so that $w_{k,j}$ is the weight to target neuron $k$ from source neuron $j$. Rows are then associated with target neurons and columns with source neurons, so that fan-in weight vectors are rows rather than columns. This seems backwards, but it is more compact to write for certain matrix operations, and in many contexts it is more common.\footnote{There is some disciplinary variance on which representation to use. According to Wikipedia, ``The [source-target] definition is commonly used in graph theory and social network analysis (e.g., sociology, political science, economics, psychology). The [target-vector representation] is more common in other applied sciences (e.g., dynamical systems, physics, network science) where A is sometimes used to describe linear dynamics on graphs'' \weburl{https://en.wikipedia.org/wiki/Adjacency_matrix\#Directed_graphs}.}
-% Yet another option is (from, to) vs (to, from). 
 
 To change from one format to the other we transpose the matrix, exchanging its rows and columns (see section \ref{S:LinearAlgebraAppendix}). A forward pass is then a left multiplication, where a matrix on the left is multiplied by a column vector to produce a new column vector. Take the column vector and dot it with the first row to produce the first entry in the output column vector. Then scan down the rows to write out the result (see figure \ref{matrixVectorProduct}).
 
@@ -1042,7 +1020,6 @@ rows. In the more general case, it turns out the row to row perspective is
 helpful and perhaps more common in some discussions. 
 
 We will start with the ``row processing'' perspective. Here we view $\mathbf{A}$ in  $\mathbf{A}\mathbf{B} = \mathbf{C}$ as a stack of row vectors which we peel off one by one and right multiply by $\mathbf{B}$ to build up $\mathbf{C}$.\footnote{Alternatively, we can think of this as taking linear combinations of the rows of $\mathbf{B}$, which is another useful perspective.} This idea of taking a stack of rows and pushing them through a matrix to get another stack of rows is common with batch processing and in understanding how representations ``move'' through a transformer.\footnote{See \weburl{ https://e2eml.school/transformers.html}.} Figure \ref{rowPerspective} shows the idea abstractly. We peel off the rows of $\mathbf{A}$ and right multiply them by the matrix $\mathbf{B}$ as described in section \ref{matrixProduct1}. Notice that the result is another collection of rows in $\mathbf{C}$, with as many rows as were in $\mathbf{A}$, where we think of each row as being the matrix transformation of that row by $\mathbf{B}$. We basically repeat multiple row-vector-times-matrix multiplications to build up the output, and think of each row of $\mathbf{A}$ as being processed by $\mathbf{B}$:
-% This will be crucial in the discussions of transformers in chapter \extref{ch_transformers}. 
 
 \begin{align*}
 \begin{bmatrix}
@@ -1119,8 +1096,6 @@ In the right panel of figure \ref{flowPerspective}, we abstract even further and
 
 \section{Tensors}\label{sect_tensors}
 
-% https://stanford.edu/~shervine/teaching/cs-230/cheatsheet-convolutional-neural-networks
-
 A \glossary{tensor} is a generalization of the concept of a vector that encompasses numbers, arrays of numbers, matrices (2d arrays of numbers), arrays of matrices, arrays of these arrays, etc. These more complex structures are increasingly common since the time of the deep learning revolution (section \extref{deep_revolution}). The basic idea is not just to work with vectors and matrices, but also arrays of matrices and even arrays of arrays of matrices. These have special nomenclature like ``volume''. In this section we cover the basics.
 
 % Array vs. set. Array implies ordering. Comp sci version of tuple.
@@ -1133,8 +1108,6 @@ The \emph{rank} of a  tensor is the number of indices required to specify an ent
 \item A \textbf{volume} is an array of matrices. It is a rank 3 tensor or 3d array, because it takes 3 indices to specify an entry, and the result is spread out in three dimensions. The term ``volume'' is common but not completely standard, but is intuitive so we adopt it here. It can be visualized as a stack of matrices, or as a solid, something like a Rubik's cube or 3d chess board (see figure \ref{tensorVisualStyles}). A common use of volumes is to represent images, which requires several channels of 2d information, several ``copies'' of a pixel array. For example, an RGB color image that is 28 rows (height) by 28 columns (width) is represented by three matrices (red, green, and blue) of shape $28 \times 28$. Thus the whole image is represented by a tensor with shape $3 \times 28 \times 28$. These indices are referred to as depth or channel, height, and width. 
 \item A \textbf{batch of volumes} is an array of volumes. It is a rank 4 tensor or 4d array because it takes 4 indices to specify an entry. A set of RGB images is an example. We can visualize a 4d array as a set of volumes, as in the right panel of figure \ref{tensorTypes}. The word ``batch'' is used here because we are often dealing with sets or batches of inputs in a training dataset (see chapter \extref{ch_data_science}), in this case batches of RGB images, each of which is a volume with 3 channels. For example, if the images are $3 \times 28 \times 28$, then the batch of 100 images has shape $100 \times 3 \times 28 \times 28$. 
 \end{itemize}
-
- % Rank 5 tensor examples: batch size x time steps x height x width x channels. Brain scan. Each brain scan is 3d and it's color so there are channels. So a batch of those.
 
 Examples of each of these types of tensor are shown in figure \ref{tensorTypes}. More examples are in chapter \extref{ch_cnn}.
 
@@ -1228,16 +1201,9 @@ and its head at the opposite vertex of the parallelogram is the vector
 $\mathbf{v}_1 + \mathbf{v}_2$. It is located along a diagonal of the 
 parallelogram. 
 
-% More needed
-% Vector addition, subtraction, and scalar multiplication can be visualized, as shown in figure \ref{vectorMath}.
-
 \begin{figure}[h]
 \centering
-% \includegraphics[scale=0.3]{./images/vectorMath.png}
 \accessibleimage[scale=1.2]{./images/VectorOps.pdf}{Three coordinate-plane diagrams illustrating vector addition by a parallelogram, vector subtraction by a displacement arrow, and scalar multiplication by changing a vector's length.}
-%\includegraphics[scale=1.2]{./images/VectorAdd.pdf}
-%\includegraphics[scale=1.2]{./images/Vectortmp.pdf}
-%\includegraphics[scale=1.2]{./images/VectorDiff.pdf}
 \caption[Scott Hotton]{{\bf Vector addition} (left). The vectors $\mathbf{v}_1$ 
 and $\mathbf{v}_2$ form adjacent edges of a parallelogram with a vertex at the
 origin. The vertex in the parallelogram opposite from the origin is the 

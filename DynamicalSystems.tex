@@ -38,7 +38,6 @@ A \glossary{state} of a system is a specification of values for all of the state
 
 The state of the network in figure \ref{F:hopfieldStateSpace} is $(-.8,.8)$, which are the values of two state variables $a_1$ and $a_2$, corresponding to the activations of the two nodes. However, recall that what we take to be a ``state'' of a system is up to us. So instead of looking at node activations, we could have looked at weight strengths. Then the state variables are $w_{1,2}$ and $w_{2,1}$, and the current state is  $(-1,-1)$.
 
-% The basin picture is misleading because the circle is not around a basin of attraction
 \begin{figure}[h]
 \centering
 \raisebox{-0.5\height}{\accessibleimage[scale=.2]{./images/HopfieldNetAttractor.png}{Two-node recurrent Hopfield network. A blue node with activation minus point eight connects reciprocally to a red node with activation point eight.}}
@@ -49,11 +48,9 @@ The state of the network in figure \ref{F:hopfieldStateSpace} is $(-.8,.8)$, whi
 \end{figure}
 
   Having specified what a state of a system is we can consider its  \glossary{state space}, which is the set of  {\em all  possible} states of the system. The state space will, in the examples we consider, generally be a \glossary{vector space} (see chapter \extref{ch_linear_algebra}). For a neural network's activations, this means all possible activation vectors for that  network, all possible patterns of activity that could occur over all of its  nodes. So here, the state space of a network is its \glossary{activation space}. If we focus on a neural network's weights, the state space of a network is  its \glossary{weight space}. A network with $n$ nodes has an $n$-dimensional activation space and a weight space that can be up to $n^2$-dimensional (there are $n^2$ possible weights in a network of $n$ nodes; to see this recall that each weight can be represented as an entry in a matrix with $n$ rows and $n$ columns).
-  % Again, it is up to us to decide which features of a system to treat as state variables, and thus what to treat as a network's state space. In a neural network simulation, the state space  might be part of an activation space, a weight space, a combined activation / weight space, or perhaps something else.
 
 The dynamics of a network unfold in its state space. In a neural network, this is often a high-dimensional space, e.g. the 20-dimensional space of a network with 20 neurons. Recall from chapter \extref{ch_linear_algebra} that we can use dimensionality reduction techniques---like the projection plot in Simbrain---to visualize these dynamics in 2 or 3 dimensions.
 
-% Add more figure refs below?
  An \glossary{initial condition} (or initial state) of a dynamical system is just the state the system begins in. For the case of a neural network's activation space, this is an initial
 specification of values for its  nodes. Theoretically any point in the state
 space can be taken as an initial condition although sometimes it may be
@@ -141,10 +138,7 @@ attracting to repelling, and in which an attracting periodic orbit appears.
 
 \section{Classification of Orbits}
 
-% Consider a revision that does not use invariant sets as a main organizing concept
-
 A phase portrait is a complicated collection of orbits. How can we understand it?  One way is to focus on a few prominent orbits in the phase portrait, and to extrapolate from these to get a sense of how the rest of the system behaves. Oftentimes a system has a few prominent orbits---e.g. certain kinds of stable states that ``pull in'' nearby states---and the rest of the system can be understood relative to those prominent orbits.\footnote{In a more formal presentation, we would focus on \emph{invariant sets} (subsets of a state space with the property that no orbit that enters one will ever leave) rather than orbits. Such a set is ``invariant'' in that if a system begins somewhere in an invariant set, it will stay there for all time (unless some external force pushes it out of the set, but then we no longer have a classical dynamical system.) Notice that a single orbit by itself is an invariant set. Other types of invariant sets contain many orbits.}  For example, in figure \ref{F:stateSpaceParts} only 10 orbits are shown (one of which is a single point), but from these 10 orbits we can infer what the other orbits are like. The other orbits are ``between'' these 10. In fact, in this case we can get a pretty good sense of what the system will do just by focusing on the point in the center, and noting that it attracts all other states towards it.
-%We have seen that the phase portrait of a dynamical systems sheds some light on how a system behaves. In this section, we begin to learn ways to \emph{classify} and talk about these orbits.
 
 In this section, we  introduce some language for classifying orbits and using them to understand the overall behavior of a system. The basic categories we consider are shown in figure \ref{F:attractorsRepellers}.
 
@@ -232,18 +226,6 @@ point.  Invariant sets can have many other shapes and extend into higher-dimensi
 state space can be an invariant set.
 Invariant sets can even be fractals like the one shown in figure \ref{F:chaoticStateSpace}.
 
-%\begin{figure}[h]
-%\centering
-%\includegraphics[scale=0.66]{./images/EmbeddedFrame03_k0.26722.eps}
-%\caption[Scott Hotton.]{A torus in three space.}
-%\label{F:Torus}
-%\end{figure}
-
-% There are other shapes besides points, lines and loops. Some orbits in higher
-% dimensions are donut shaped ``tori'', for example. Others are even more
-% complex, e.g. fractal shaped.
-% Images of fractals etc. More on their significance.
-
 \subsection{Attractors and Repellers}
 
    Another way we can classify orbits is according to how states near  them behave. Sometimes states near an orbit will tend to  go toward the orbit. It's as though the orbit ``pulls in'' all nearby points. See the left side of figure \ref{F:attractorsRepellers}. The fixed point and periodic orbit seem to draw other orbits towards them. These are \emph{attractors}. More formally, an \glossary{attractor} is an orbit such that all states sufficiently close to it will stay close to it. If you perturb a system slightly from an attracting state it will tend to go back to that state. Attracting fixed points are also called \emph{stable states} or \emph{stable equilibria}. These are states we are generally more likely to observe a system in. A chair or coin at rest, or a marble at the bottom of a bowl, are at attracting stable states. Move them a little and they will settle right back down. Another way to think of attractors is that they are the long-range stable behaviors we will tend to observe a system in. When you iterate a recurrent network it might be a bit unpredictable for a time but then settle into a single state or a repeating cycle of states. Randomize its nodes and it will stutter a bit again but then maybe settle into another stable behavior. These are its attractors.
@@ -279,7 +261,6 @@ metaphor. Below the landscape is the state space itself, divided into four basin
 \end{figure}
 
 % Also known as association memory / content addressable memories
-% Perceptual completion. Picture to illustrate the phenomenon. See unsupervised chapter
 As we discuss further in chapter \extref{ch_unsupervised_recurrent}, attractors of recurrent networks can be thought of as memories in some connectionist models. If a network of this kind has 20  attractors, we can think of it as having 20 memories. Recalling a memory corresponds to setting the system in an initial state and letting it settle into the attractor of whatever basin of attraction it began in. Learning new memories corresponds to modifying the weights of the network to acquire new attractors. A related  example is perceptual completion. Perceptual completion is when you see part
 of a picture and ``fill in'' the rest in your imagination. We can think of
 the state of seeing only part of the picture as being an initial condition in a
@@ -307,7 +288,6 @@ Combining the results of the last two subsections, we can classify the orbits of
 \end{center}
 
 Recurrent networks displaying all four types of orbit can be viewed in Simbrain using the projection plot. However, as noted above, it's easier to find attractors than repellers. Figure \ref{F:simbrainStateSpace} shows a system with two attracting fixed points on the left, and a system with an attracting periodic orbit on the right. Both are projections of orbits of a 25-dimensional system to 2 dimensions. In both cases the image was generated by repeatedly randomizing network nodes (setting them in an initial condition), running the network, and observing the resulting orbits. About 17 initial conditions were used for the network on the left, and 5 on the right. It is possible that the systems contain more attractors than are shown, but that they were not found after that many attempts. Notice that attractors were found, but not repellers. To find a repeller you have to get lucky and land right on top of it, or find it using mathematical means. This emphasizes the mix of exploratory and more \emph{a priori} or analytic modes of research involved in dynamical systems theory.\footnote{Notice that the orbits are not smooth. This emphasizes that a computer produces a discrete approximation of continuous time processes.}
-% Refer back to discrete time processes
 
 \begin{figure}[h]
 \centering

@@ -12,7 +12,6 @@ We now consider our first supervised learning algorithm in detail: the \glossary
 
 Note that LMS is an algorithm that only works with 2-layer networks. It cannot be directly applied to multilayer networks. That is an important limitation that is overcome by backprop, as we will see.
 % For linear networks, it does not matter how many layers they are, they are the same.
-% Any linearly separable problem can be solved with this algorithm. The perceptron convergence theorem.
 
 LMS follows the template from section \extref{SupervisedFirstPass}: begin with random parameters (weights and biases), iterate through each of the input patterns, compute errors, and use these errors to update weights and biases in such a way that errors are reduced. We will focus on the case of a single linear output node here.\footnote{We will not formally derive it, or state the algorithm in its full generality. However, the derivation is not too difficult: the key step involves taking the derivative of the error function with respect to a weight (how much is error changing as a function of that particular weight). A brief derivation is at \weburl{https://en.wikipedia.org/wiki/Delta_rule} and a more detailed discussion is at \weburl{http://uni-obuda.hu/users/fuller.robert/delta.pdf}. In subsequent planned sections we derive the rule, and extend it to handle many outputs, and more complex activation functions.} When applying the rule, a change in a weight $w_{i,j}$ is equal to the product of a learning rate $\epsilon$, the activation of the input node to that weight, $a_i$, and the difference between a desired and actual activation ($t_j - a_j$) for that node:
 \[
@@ -35,7 +34,6 @@ The LMS rule directly instantiates the Goldilocks principle. When heating up sou
 \item Target is 1 and output is 2. Output is too high. Error is $1-2 = -1$ and so we make the weight weaker.
 \item Target is 1 and output is 1. Output is just right. Error is $1-1 = 0$ and so we don't change a thing.
 \end{itemize}
-% That is, the error tells us what direction we need to change the weight, when inputs are positive. The source activation tells us by how much. It's too hot, error is negative, it needs to be cooler. It's too cold, error is positive, it needs to be warmer. It's just right, error is 0, don't change it at all.
 
 % This material is useful but not ready for prime time yet
 %We also end up multiplying by the source value? Why? Well, think about it, again in the two cases.
@@ -67,7 +65,6 @@ In this example and in subsequent practice questions, assume we have a  simple 1
 \end{center}
 We label the target value $t$. We will not consider updates to the bias term. As in the discussion of the Hebb rule (chapter \extref{ch_unsupervised}), we use the prime symbol $'$ to indicate a variable after a delta term has been applied.
 
-% Explicitly explain that a prime means next time step, for all variables
 We can now work out a complete example, and in the process see how LMS implements gradient descent. Suppose we are given:
 \begin{align*}
 a_1 &= 1 \\
@@ -117,13 +114,11 @@ As you can see, applying this rule leads to SSE getting lower and lower, and the
 \section{Linearly Separable and Inseparable Problems}
 \label{linearlySeparable}
 
-% glossary
 % Add "donut" and other decision problem situations. Refer to sklearn page.
 
 Two-layer feed-forward networks with linear output nodes, like LMS networks, are in a certain way limited. That limitation played an important role in the history of neural networks, paving the way for studies of \emph{internal representations} in neural networks, which had lasting consequences both in machine learning and in connectionist applications of neural networks to psychology. The limitation concerns \glossary{linearly separable} classification tasks. Thus, in this section, and in much of the rest of the chapter, we focus on classification rather than regression.
 
 % Do this with pictures for the classes, or even the inputs (see the wikipedia picture referenced above).
-% Decision region and boundary should refer back to last chapter where there should be glossary entries
 To understand what linear separability (and inseparability) are, recall that a classification task assigns each input to a different category. If we focus on networks with two input nodes and one output node, then we can plot a classification task as in figure \extref{visualize_classification} (Right), but we can also directly label the points as 0 and 1, as in figure \ref{F:decisionBoundaries}. When we create this type of plot, it often becomes immediately clear what the relationship between the categories is, in the input space. In figure \ref{F:decisionBoundaries} (Left), for example, we can immediately see that the two classes are distinct in the input space. Notice that we can separate the two categories by drawing a line between them, as in figure \ref{F:decisionBoundaries} (Middle). Such a line is, as we saw in section \extref{visClassification}, a \emph{decision boundary}, which has the effect of separating the input space into two \emph{decision regions}, one for each possible classification. Input vectors in the region below the decision boundary will be classified as 0, while those in the region above the boundary will be classified as 1. However, note that for the task shown in figure \ref{F:decisionBoundaries} (Right) there is no way to use a line to separate the 0's and 1's perfectly.
 % Use example? Each input vector will either be classified as in the class (1) or not in the class (0). For example, if the inputs were features of milk samples, then spoiled milk might produce an output of 0, good milk 1
 
@@ -195,7 +190,6 @@ One simple way to try to deal with the issue is by reinitializing the parameters
 
 \section{XOR and Internal Representations}\label{sect_xor_remap}
 
-% Deep learning mention?  Ref. to cortex discussion?
 We have not described in detail how the backprop algorithm works. However, we can get insight into what it does by considering what happens in the hidden layer of a network trained using backprop. In particular, we can begin to understand how multilayer networks, like our brains, can solve problems by remapping input spaces to hidden unit spaces that contain useful internal representations.
 
 The classic example to illustrate these ideas is the XOR problem. Recall that XOR, considered as a vector-valued function, is not linearly separable (figure \ref{boolean_inputspace}, right). Here is the labeled dataset we would use to train a network to implement XOR:

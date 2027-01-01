@@ -54,7 +54,6 @@ LLM which was fine-tuned using ``a vast cache of Reed's writing, songs and
 interviews'', giving it a bit of his
 personality.\footnote{\weburl{https://tinyurl.com/yyd2hjh5}.}  By the mid-2020s, many fine-tuned
 foundation models existed, in biomedical, legal, and many other domains.
-% References
 
 An important class of fine-tuning methods comprises such methods as 
 ``instruction tuning'' or ``alignment tuning'',  among which one of the most
@@ -102,7 +101,6 @@ Do not make things up.
 This sets the whole tone of a conversation.  So when you query the system ``Tell me about the history of Bulgaria'', what is
 actually sent in to the neural network is the whole system prompt plus your
 user prompt, along with some special tokens (section \ref{specialTokens}).
-% \footnote{As well as other information that distinguishes you from the system. Much of this is hidden. The mechanics of this is handled via special tokens and other structures. For a sense of how this works search ``chatml'', which is ChatGPT's markup language.}
 % User prompts can ``prime'' the model to act in particular ways, even
 % overriding system-level instructions (as seen in jailbreaks).
 
@@ -123,7 +121,6 @@ ask a mathematics question, behind the scenes it might add this to your query:
 % between sessions, structuring context, and choosing what background
 % information to include.
 
-% Reference
 In fact, this kind of strategy is behind what has been called the ``reasoning
 revolution'' in LLMs, which began around 2022 \cite{wei2022chain}. Earlier LLMs had serious trouble
 with reasoning tasks, as emphasized in critiques like those of Melanie Mitchell
@@ -154,8 +151,6 @@ fed back to it, which help it reason its way through problems.
 % not just about the brain. It’s about how the brain and artifacts interact.
 % Can ask gpt for examples.  For example how you ask a question 
 
-%These days quite a bit of this happens, and you can see it on systems like ChatGPT when it flashes information about what it's thinking about.
- 
 % Multi-hop reasoning https://arxiv.org/abs/2403.09629 "Chain of Thought" it
 % prompts itself
 
@@ -224,8 +219,6 @@ part.
 
 \section{Agentic Systems}
 
-% David: you said keywords here are "wrapper" and "scaffold."
-
 A final trend to note is the advent of \glossary{agentic systems}, wherein an
 LLM delegates subtasks to external software or to other LLM instances. The idea
 is that an LLM does not just churn out a text response, but is rather empowered
@@ -252,18 +245,6 @@ harnesses is just giving the model tools that it either already knows how to use
 or is able to learn to use in context. To the extent that models beat Pok\'emon,
 write novel code, etc., it is a glimmer of their general competence with
 arbitrary tools and interfaces shining through.
-
-%just set up with an appropriate system prompt and placed inside a
-%software wrapper that will take the model's written source code (or whatever
-%special text it is outputting) and respond to that output accordingly. It is
-%the \emph{LLM} that is doing all the heavy-lifting here; if the transformer
-%were unable to write Python, or unable to leave coherent notes to itself, etc.,
-%then no toolset would fix that deficiency. What we are doing with agentic
-%wrappers is just giving the model tools that is either already knows how to use
-%or is able to learn to use in context. To the extent that models beat Pokemon,
-%write novel code, etc., it is a glimmer of their general competence with
-%arbitrary tools and interfaces shining through.
-
 
 % Society of mind Ron Sun: https://arxiv.org/abs/2410.20037 Mixture of Experts 
 

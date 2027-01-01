@@ -10,7 +10,6 @@ But recurrent networks have many advantages. Rather than just statically produci
 % Mention the  finite vs. infinite impulse formulation (see wiki rnn)?
 
 These types of supervised recurrent neural networks (which are often called ``RNNs'') have a long history. Not long after backprop was discovered, people figured out how to apply it to RNNs, often by converting an RNN into a feed-forward network using special tricks. The initial results were promising, but ran into various technical hurdles, as we will see. However, in recent years, techniques developed to train deep feed-forward networks (chapter \extref{ch_cnn}) have been adapted to recurrent networks. The results are both useful and amazing. Any time you ``google'' something, or type in a partial sentence on your cell phone, these RNNs (or closely related algorithms) are at work in the background suggesting text completions. They also automatically classify online movies, help convert speech to text, produce automated summaries of documents, translate between languages, and even create synthetic music or (more disturbingly) convincing fake news articles.
-% Add more examples, here and below: Speech recognition (voice sequence to text sequence) , Captions , Song recognition,  Text completion, Language translation , Sentiment analysis (text to {good, bad, etc}), Essay generation, text summary, (Find standard terminology).
 % Add better history discussion. This is what took us from lousy and expensive  speech recognition and dictation, to stuff that works fairly well. As of 2022 student in my class can hardly remember a time before this.
 
 In 2022 Open AI introduced ChatGPT, which marked a major shift in the history of neural networks and AI. In earlier drafts of this book, the results covered in this chapter (like generated fake news articles) were somewhat remarkable. But after ChatGPT was released, these ideas became familiar to us all. The transformer architecture and other innovations used to propel these ideas forward (in a way that harnesses ideas associated with supervised recurrent networks) are discussed in chapter \extref{ch_transformers}. 
@@ -19,7 +18,6 @@ For the first part of this chapter we develop the basic theory of supervised rec
 	
 \section{Types of Supervised Recurrent Networks}
 
-% This could be formalized in a more general way. After all, the vector part can be "short" or "long", so that we can have a long prompt or a short prompt, or even sporadic prompts, etc. This has not been stated in its full generality yet.
 To start, let's think about ways these kinds of network can be useful. Figure \ref{rnn_schema} shows some ways you can use a recurrent network trained using supervised methods like backprop through time.\footnote{In these examples absent inputs are just zero vectors.}:
 \begin{description}
 \item[Vector-to-sequence] (one-to-many):  Train a network to produce a sequence of desired input vectors from a single input vector. Example: train a network to produce a song or speech from an initial prompt.
@@ -27,8 +25,6 @@ To start, let's think about ways these kinds of network can be useful. Figure \r
 \item[Sequence-to-sequence] (many-to-many): Train a network to respond to a sequence of inputs with a sequence of outputs. Example: train a network to translate a sequence of sentences in English with a sequence of sentences in German.
 \end{description}
 Even though this is framed in terms of single vectors and sequences of vectors, the boundaries between these cases can be fuzzy: a sequence-to-vector model, for example, might really involve a small sequence of vectors as input (like a brief text prompt) and a much longer sequence of output vectors. Thus, one might also think of these as involving: a long response to a short input; a short response to a long input; and equal-length responses. (Interestingly, large language models like ChatGPT use a more purely feed-forward approach, taking a large set of input words and producing a single predicted next word; see chapter \extref{ch_transformers}.)
-% Forecasting
-% More examples
 
 \begin{figure}[h]
 \centering
@@ -123,9 +119,6 @@ In the toy example being considered here, the network is being trained on a ``bo
 \section{Backpropagation Through Time}
 
 % BPTT was used in cog-sci way back. Add some discussion of earlier uses. 
-% The update is like this: We first update the time 1 ff net, then update the time 2 ff net so it gets the time 2 input and the hidden activations from the time 1 net, etc. So we can't really jus update it in one go like a normal ff network, we actually have to update from left to right as it were. 
-
-
 
 A more general framework for training recurrent networks (which can be thought of as generalizing the SRN to include arbitrarily many time steps in the past) is by using ``backpropagation through time'' \cite{werbos1990bptt}.\footnote{There are other methods of training recurrent networks, eg. real-time recurrent learning \cite{williams1989learning}, and ``dynamic reconstruction'' (Haykin, 14.13) \cite{haykin1998neural}.} As with the SRN, we start with a simple three-layer feed-forward network, but instead of a ``copy-back''  layer, we use a recurrent layer of weights from the hidden layer back to itself. Like the SRN, we have a training dataset that involves time ordered input-target pairs. In order to train the network, we ``unroll'' the network so that all the inputs can be put in the network at the same time. It's as if you take the original network, copy and paste it a bunch of times (once for each row of your training set), and then replace the recurrent weights from the hidden layer back to itself with lateral weights \emph{between} the copy-pasted hidden layers (see figure \ref{bptt}). 
 
@@ -148,7 +141,6 @@ Each of the unrolled networks is then responsible for a specific moment in time.
 
 \section{Recurrent Networks and Language Generation}\label{languageModelsRecurrent}
 
-% Word embedding link
 Once various technical issues with training recurrent networks were resolved as part of the deep learning revolution, people started to realize their power. They were particularly good at generating convincing text. Ultimately even better approaches to generate data were discovered, in particular the transformer architecture (chapter \extref{ch_transformers}), but at the time it was quite amazing.
 
 In a now-classic blog post, Andrej Karpathy describes some of these applications.\footnote{\weburl{http://karpathy.github.io/2015/05/21/rnn-effectiveness/}. Note that Karpathy makes use of LSTMs; see below.}  For example, he trained a neural network on a bunch of Shakespeare\footnote{The data is here: \weburl{http://cs.stanford.edu/people/karpathy/char-rnn/shakespear.txt}.}  (with words coded as vectors, of course) and then ran the RNN, which produced it's own version of Shakespeare \cite{karpathy2015unreasonable}. Here is a sample:

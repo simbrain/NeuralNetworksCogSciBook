@@ -15,7 +15,6 @@ This chapter focuses on unsupervised learning in general, and then applies these
 
 \section{Hebbian Learning}
 
-% Use prime notation here for next time step, or else remove that notation in next chapter.
 % Add something about learning as dynamics on weight space. Reminder that weights are parameters for a dynamical system.
 
 Learning in a neural network corresponds to adjustment of its weights by application of a \glossary{learning rule}. A learning rule is a method for updating the weights of a neural network over time. It is the counterpart to an activation function (chapter \extref{ch_act_functions}), but it acts on the weights between nodes rather than on the activation levels of the nodes.  Some learning rules are visible in Simbrain by editing a weight and consulting the \emph{update  rule} drop-down box.
@@ -28,7 +27,6 @@ current strength to get the weight's new strength at the next time step. If we l
 w^\prime_{j,k} = w_{j,k} + \Delta w_{j,k}
 \end{eqnarray*}
 It's quite simple. The strength of the weight $w_{j,k}$ at the next time step will be equal to its current value plus some delta value. It's just addition. For example, if $w_{1,4} =-1$ and $\Delta w_{1,4} = 4$, then $w^\prime_{1,4}  = -1 + 4 = 3$. 
-% For convenience we will drop the prime symbol, since context will usually make it clear what the updated weight value is.
 
 Hebbian learning is one of the oldest and simplest learning algorithms for neural networks. It is biologically plausible (it can be thought of as modeling long-term potentiation, discussed in chapter \extref{ch_neuro}) but has limitations that prevent it from being widely used in its basic form (variants of the Hebb rule are, however, widely used). 
 
@@ -160,8 +158,6 @@ Something like this may be what's happening in the human brain. Hebb-like learni
 
 \section{Competitive Learning}
 
-% Add ML types of thing, like k-means, in part to sync with the python assignments in the course
-
 We now consider a second general type of unsupervised learning, \glossary{competitive learning}, where networks automatically detect statistical tendencies in an input environment. The Hebb rule was able to pick up associations between inputs and outputs automatically, but it was brittle. Competitive learning is much more robust, and it works in a purely unsupervised way (with the Hebb rule we imagined something else was setting the output values of the network).
 
 Competitive networks are feed-forward networks where each output node ``competes'' with the others to represent a certain class or ``cluster'' of inputs in the input space. For example, in a world of cheese and flowers, a competitive network will automatically learn to represent cheeses and flowers with different nodes, without being told about the difference  (see figure \ref{competitive_3}). It just develops a sense over time that cheese and flowers are different. 
@@ -204,7 +200,6 @@ Now we can say in more detail how competitive learning works. The competitive ne
 % Redo  in pseudo-code / algorithm notation. 
 % Week11 powerpoint has a simplified version of this
 % Give the full algorithm in a footnote
-% First item mention odor world case with no table?
 % Add some clarification that the actual implementation of the algorithm assumes weights and inputs are both normalized, so that learning can be visualized as movement of points on a hypersphere. The original PDP discussion and Rumelhart/Zipser papers show it this way, but it easier to present things on a plane (which can be thought of as a zoomed-in region of a sphere). 
 Here is the algorithm in more detail. For each row vector in the input dataset:
 \begin{enumerate}
@@ -234,7 +229,6 @@ The new idea with a SOM is to update the weights not just of the winning node, b
 \centering
 \accessibleimage[scale=.5]{./images/som_labelled.png}{Trained self-organizing map in a Simbrain world. Its output units have been hand-labeled to show categories associated with different regions of the map.}
 \caption[Simbrain screenshot.]{A self-organizing map after it has been trained for several hundred iterations, with some of the categorizations it produces hand-labeled.}
-% Replace cluster talk with region talk?
 \label{som_labelled}
 \end{figure}
 

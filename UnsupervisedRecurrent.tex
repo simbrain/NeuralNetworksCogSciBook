@@ -56,7 +56,6 @@ Figure \ref{beerDogAttractors} shows how pattern completion in recurrent auto-as
 Recurrent auto-associators have several notable features. First, they perform fairly well even if some synapses are removed (\glossary{graceful degradation}) or if you add noise to the inputs.
 
 Second, the memories you train the recurrent network on can interfere with one another. Small networks trained using \glossary{binary vector} inputs (patterns of 0's and 1's, as in figure \ref{binary}) cannot easily learn more than one memory. If a second pattern overlaps the first (in which case the two input vectors are not \glossary{orthogonal}), then during recall any partial version of either pattern will produce both patterns at once (their \emph{union}). This is sometimes called \glossary{crosstalk}. To address the problem, we can use \glossary{bipolar vector} patterns (see figures \ref{binary} and \ref{bipolar} to see how binary and bipolar patterns compare), in which the ``off'' neurons are set to -1. The reason this helps is that the network is now learning not only to recreate a pattern of correlated activations, but also to \emph{inhibit} activations inconsistent with the current pattern. The ``on'' nodes are connected to the ``off'' nodes with negative weights. Thus, during recall, activating one pattern will inhibit other patterns. This in turn makes it possible to store overlapping patterns. One pattern simultaneously represses the other. 
-% If you store two patterns with just one overlapping unit, for example, you will notice that both can be independently recalled. 
 % Add in Hopfield's trick 2V -1  here to convert binary to bipolar behind the scenes. See "Week 11 Hw (Hopfield")
 
 \begin{figure}[h]
@@ -78,15 +77,10 @@ Third, when you train a recurrent network, you will sometimes notice new pattern
 
 Finally, these networks tend to oscillate. If you try multiple initial conditions in a recurrent network trained using the Hebb rule, it may sometimes oscillate through an $n$-cycle rather than settling into a fixed point attractor. In our study of dynamical systems in chapter \extref{ch_dst} we saw that oscillations---i.e. attracting periodic orbits---often appear in recurrent networks. Using the Hebb rule can store a fixed point attractor memory, but undesired $n$-cycles can come along for the ride. Hopfield networks, discussed next, avoid this problem.
 
-% You can also analyze the network using dynamical systems theory. If you put the network in to random activation states (by selecting all neurons and pressing the randomize button) and iterate, you will note that it either settles into the pattern you created or to its ``dual,'' a pattern of -1's on the same neurons (this is also called a ``spurious'' memory). You can visualize this by opening a projection plot. Any point in activation space will evolve to one of these two attracting fixed points. Thus you have, via learning, created two attractors corresponding to this pattern and its dual.
-
-% In terms of dynamical systems theory, what is happening is that we are observing periodic orbits in the network's activation space. Hopfield networks, discussed next, solve the problem of oscillations, but most of the other problems remain.
-
 \section{Hopfield Networks}
 
 % Palimpsest example where new stuff is written on top of old stuff
 
-% Reference below. 
 A special type of recurrent, auto-associative, Hebbian network is a \glossary{Hopfield network}.\footnote{Hopfield networks are important historically. When John Hopfield, a physicist, introduced them in the early 1980s, it brought the existing engineering literature on neural networks and the formalisms in physics into greater contact with one another. Hopfield also made dynamical systems ideas such as energy functions and attractors central to neural network research \cite{hopfield1982neural}. For this work he was awarded the Nobel Prize in Physics in 2024 (shared with Geoffrey Hinton). There were precursors to Hopfield's work, in particular Amari \cite{amari1972learning}.}  Hopfield networks have no self-connections and their weights are always symmetrical ($w_{j,k} = w_{k,j}$ for every weight in the network). The symmetric weight matrices and the special way they are updated get rid of unwanted oscillations.
 % Footnote on what asynchronous or "random" update is.
 % Rojas has some discussion of this in his book

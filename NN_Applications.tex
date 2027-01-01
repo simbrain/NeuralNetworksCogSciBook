@@ -2,7 +2,6 @@
 \chapterauthor{Jeff Yoshimi, Zo\"e Tosi}{.8,.2}
 
 % See discussion with Pierre on  Jun 12, 2024
-% Rep alignment, interpretability, Zipser. Activation patching. Mechanistic interpretability. 
 % "Every time I fire a linguist, the performance of our system goes up." Apocryphal to Frederic Jelneck as reported by Sven Matty.  Same for neuroscientist, philosopher, whatever, ML and gradient descent seem to just power their way through any attempt to post hoc understand this stuff.
 
 In this chapter we consider how neural networks as models are applied in various areas of engineering and science, with an emphasis on applications to cognitive science, given the scope of the book. Neural networks can be used as engineering tools designed to perform useful tasks, or as scientific models designed to help us understand the brain, cognition and behavior, or both at once. A goal of the chapter is to be able to look at a paper or discussion of a neural network and be able to classify it using a taxonomy presented below.
@@ -27,10 +26,6 @@ When classifying a network, remember to classify according to its \emph{role}. S
 
 \section{Engineering Uses of Neural Networks}\label{machineLearning}
 
-% Other engineering uses: 
-% Fausett section 1.3
-% Wiki deep  learning page
-
 Neural networks in engineering are tools to solve problems. They are used as classifiers, controllers, signal processors, and other components, alongside many other types of engineering tools. In fact, in the contemporary world, many things we take for granted are built on top of neural networks engineered to do useful things. They recognize voice and images, they generate speech, they generate images and movies, they drive cars, and of course, they can have human-like conversations with us (as with large language models like ChatGPT).
 
 We will consider many of these applications in this book, but to understand what an engineering network is, we can start with a simple example from the late 1990s. A lumber yard in Finland had to classify pieces of wood, identifying 30 different kinds of knots in images of lumber. Some examples are shown on the left side of figure \ref{knotNet}. A human can classify these knots, but it is time-consuming, expensive, and error-prone (look at how subtle some of the differences are between the different ``dry knots''). It is also hard to program a computer to classify these knots according to explicit rules. Thus, neural networks were used, and they outperformed humans. A neural network trained on samples like the ones shown has about 90\% accuracy in this process, compared with 70--80\% accuracy for humans. The neural network is shown in the figure. It is buried inside the system, the ``MLP classifier'' towards the right (``MLP'' means ``multilayer perceptron,'' which is a feed-forward network trained by backpropagation. It is similar to the 3-object detector above). This system takes a picture of a piece of wood, does some preprocessing on the resulting pixel image, and then summarizes features and colors of that image as a list of numbers, which is fed to the neural network as input. The neural network transforms these numbers into another list of numbers, which describe how decayed, burnt, dry, round, and so forth each sample is. This is a \glossary{feature vector}. This feature vector can then be used to classify the knot \cite{heikkonen1999building}.\footnote{Preprocessing is one aspect of data wrangling, which is discussed in chapter \extref{ch_data_science}. Postprocessing also occurs, for example, in all the things that happen in ChatGPT after the network produces its raw output (for example, filtering out inappropriate responses).}
@@ -50,8 +45,6 @@ We will consider many of these applications in this book, but to understand what
 \caption[From Heikkonen et al., 1999 \cite{heikkonen1999building}. Licensed Under CC BY-NC]{Left: Sample inputs to the knot classification network. Right: The knot classification system. The neural network is labeled ``MLP.''}
 \label{knotNet}
 \end{figure}
-
-% TODO: Here or above in environment? why here? And make clear processing -> vector -> vector -> post-processing
 
 \section{Computational Neuroscience}\label{computationalNeuroscience}
 
@@ -154,6 +147,3 @@ Sometimes neural network models change their status. For example, a network that
 Consider deep networks for vision. In the 1970s several labs started building neural network models of the visual system that tried to capture features of the brain and of pattern recognition (see chapters \extref{ch_history} and  \extref{ch_neuro}).  We would thus classify these as ``computational cognitive neuroscience'' (though that term was not in use at the time).  These early neural network models of vision turned out to be excellent tools for pattern recognition, a common engineering application. For example, the postal service wanted to automate the process of scanning handwritten ZIP codes on envelopes \cite{lecun1989backpropagation}. This was in fact done, and these kinds of successes were part of what led to the deep learning revolution of the 2010s (see chapter \extref{ch_cnn}). So we had a shift from science to engineering.\footnote{The story does not end there. The shift in status happened again, in the reverse direction. These new and improved deep networks turned out to be useful in computational neuroscience as a way to understand the human visual system. So, a neural network that started off in science, then got used for engineering, and then that tool later got adapted back to science!}
 
 Another example is provided by chat models, like ChatGPT. These originated as pure engineering models. We can probably all agree that ChatGPT is useful, whether or not it ``thinks like a human.'' Models like this far surpassed anything that scientists had come up with in terms of modeling human linguistic ability, so linguists, psychologists, and philosophers began to study them as cognitive models. See chapter \extref{ch_llm_cogsci}. In this case, a model that started off in engineering subsequently became an object of scientific study.
-
-%In fact, a whole area of study---``mechanistic interpretability'' (see chapter \extref{ch_mechinterp})---has emerged whose aim is to understand how these neural networks work internally: 
- 

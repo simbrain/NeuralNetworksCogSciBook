@@ -3,9 +3,6 @@
 \chapterauthor{Jeff Yoshimi, Polyphony Bruna, David Udell, Pierre Beckmann}{.4, .3, .2, .1}
 
 
-% This is due for an update. The word norms are not the most immediately gripping example. And there is of course  a ton of new work already (as of 2025).
-
-
 As with many architectures discussed in this book, transformer-based LLMs (chapter \extref{ch_transformers}) are
 major objects of scientific interest, even if they were developed for
 engineering applications (see chapter \extref{ch_applications}). They are
@@ -54,8 +51,6 @@ regurgitating what they were trained on, like a ``stochastic parrot'', or are th
 genuinely intelligent?\footnote{There is no agreed-upon definition for ``genuine intelligence'', but it is a helpful blanket designation for what many people in the debate feel is at stake.} 
 
 % Discuss weak vs strong AI
-% Discuss generalization vs Chomskian generativity or something along those lines
-% See the Millier quote in comments below
 
 Some argue that LLMs do little more than
 compress and then recall information contained in their training data
@@ -534,24 +529,6 @@ problems developed by Hofstadter and Mitchell.
 \label{llmAnalogy}
 \end{figure}
 
-% From apple paper: In this work, we systematically investigate these gaps with
-% the help of controllable puzzle environments that allow precise manipulation
-% of compositional complexity while maintaining consistent logical structures.
-% This setup enables the analysis of not only final answers but also the
-% internal reasoning traces, offering insights into how LRMs “think”. Through
-% extensive experimentation across diverse puzzles, we show that frontier LRMs
-% face a complete accuracy collapse beyond certain complexities. Moreover, they
-% exhibit a counter-intuitive scaling limit: their reasoning effort increases
-% with problem complexity up to a point, then declines despite having an
-% adequate token budget. By comparing LRMs with their standard LLM counterparts
-% under equivalent inference compute, we identify three performance regimes:
-% (1) low- complexity tasks where standard models surprisingly outperform LRMs,
-% (2) medium-complexity tasks where additional thinking in LRMs demonstrates
-% advantage, and (3) high-complexity tasks where both models experience
-% complete collapse.
-
-% https://www.nature.com/articles/s41562-023-01659-w Also something multimodal
-
 \section{LLMs and Neuroscience}\label{llmNeuro}
 
 We have seen in earlier chapters that neuroscientists have used convolutional
@@ -836,32 +813,6 @@ could reach? Questions like these, about how much neural networks
 are like minds, run through this whole book, and LLMs have made them more
 pressing than ever.
 
-% Fuller version of the symbolic/connectionist discussion, condensed above.
-%The success of LLMs in producing coherent and intelligent-seeming
-%linguistic behavior has also brought the old debate between symbolic and
-%connectionist approaches (section \extref{cog_rev}) back to the forefront
-%\cite{king2024large}. In 2023 Noam Chomsky
-%(representing the symbolic approach) wrote a New York Times guest essay titled
-%``The False Promise of ChatGPT'' in which he claimed that statistical
-%approaches to language like neural networks ``will degrade our science and
-%debase our ethics by incorporating into our technology a fundamentally flawed
-%conception of language and knowledge'' \cite{chomsky2023noam}. The essay echoes
-%many decades of research on his part arguing against statistical learning
-%theory and behaviorist or empiricist approaches to language. 
-
-%The old debate went something like this. According to the symbolic approach,
-%stimuli activate symbols which can be rearranged and composed in arbitrary
-%ways, in accordance with innate rules (like the rules of grammar). This innate
-%capacity for combination and recombination is what gives human beings their
-%vast, indefinite expressive power. Neural networks only learn statistical
-%associations, and are thus brittle. They cannot combine and recombine symbols
-%to produce arbitrary responses to queries and to think in arbitrarily complex
-%ways. As Chomsky says, echoing the stochastic parrot argument,
-%ChatGPT is ``a lumbering statistical engine for pattern matching, gorging on
-%hundreds of terabytes of data and extrapolating the most likely conversational
-%response or most probable answer to a scientific question.''
-% Citations above
-
 % Lupyan below and links; https://arxiv.org/abs/2506.01820
 %The immediate response from a neural network enthusiast will be to simply point
 %to the ability of LLMs to answer questions in arbitrary ways. It seems like an
@@ -881,17 +832,6 @@ pressing than ever.
 
 % Chomsky 1980 cite. Also cite Gary Marcus Perhaps "inductive bias" is the way
 % to fix it. Iris discussed it. 
-%A natural response from the classical symbolic perspective is to note that
-%humans learn a language based on a relatively limited input stream. Toddlers
-%can talk pretty well based on  far less data than a trained LLM is exposed to.
-%The fact that humans can learn language based on limited input data is
-%sometimes used as a ``poverty of the stimulus'' argument against the kind of
-%empiricist approach assumed by an LLM.  LLMs are not trained the way humans
-%are; they must be trained on the entire internet---``gorging on hundreds of
-%terabytes of data''.  This is not at all realistic. Some have begun to pursue
-%these arguments systematically, and suggested that when language models
-%\emph{are} trained on more realistic amounts of data, they are limited in the
-%ways Chomsky and others predicted they should be \cite{lan2024large}.
 
 % Quotes from elhage2021mathematical that support reading the residual stream
 % symbolically: ``Both the attention and MLP layers each `read' their input from
@@ -920,17 +860,6 @@ pressing than ever.
 %\extref{ch_transformers} and in this chapter, and we also note that the topic is itself being actively pursued in
 %the area of mechanistic interpretability, discussed in chapter
 %\extref{ch_mechinterp}.
-
-% part 2:  "The entire phenomenon is thus not a sudden onset of generalization
-% ability, but rather a gradual amplification of structured mechanisms encoded
-% in the weights, followed by pruning of unnecessary components. Importantly,
-% these findings speak against the skeptical view of LLMs discussed in Part I
-% (Millière & Buckner 2024), according to which they are analogous to giant
-% lookup tables with memorized input-output pairs. While the initial training
-% phase does support that view, subsequent phase transitions show that
-% Transformer models are perfectly capable to learn general, rule-like
-% algorithms to solve tasks, including tasks as rigid and well-defined as
-% arithmetic problems."
 
 % Mitchell (2025) skeptical about emergence in LLMs:
 % https://arxiv.org/pdf/2506.11135

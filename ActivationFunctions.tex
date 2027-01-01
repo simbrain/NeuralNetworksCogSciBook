@@ -20,7 +20,6 @@ network and just see what happens when you use these rules. Several neurally rea
 \caption[Left: Simbrain screenshot; Right: Jeff Yoshimi.]{(Left) A simple neural network with three nodes attached to one node via three weights. (Right) Schematic of the same network to illustrate the notation being used here. Nodes $1, 2, 3$ are connected to node $4$. In this example, $a_1 = -1$, $a_2 = -4$, $a_3=5$ and (though weight strengths are not visible) $w_{1,4} = -1$, $w_{2,4} = 1$, $w_{3,4} = 1$, $b_4 = 0$ and the activation function is linear with a slope of 1, so that $a_4 = 2$. $\Sigma$ represents the weighted inputs, and $f$ represents the activation function.}
 \label{F:simplenet1}
 \end{figure}
-% Add x-y axis lines?
 
 \section{Weighted Inputs and Activation Functions}
 
@@ -28,7 +27,6 @@ network and just see what happens when you use these rules. Several neurally rea
 strength of the weight connecting the $j^{\rm th}$ node to the $k^{\rm th}$  node will be denoted by $w_{j,k}$. This notation is illustrated in figure \ref{F:simplenet1}. Activation $a_j$ of node $j$ is updated by first
 computing the \glossary{weighted input} to node $j$  (roughly: the weighted sum of activations from other incoming nodes) and then passing that value through an activation function denoted by $f$. The basic flow of operations is shown in figure \ref{F:simplenet1} (Right). In this section we discuss weighted inputs in more detail and then consider three of the most common forms for the activation function: threshold,
 linear, and sigmoid.
-% The notation w_j,k is not always followed. Sometimes the opposite is used, where i is target and k is source. (ex. Matlab neural net docs). Faussett has a nice way of putting it.
 % This is called a ``local field'' or ``activation potential'' by Haykin
 
 \begin{figure}[h]
