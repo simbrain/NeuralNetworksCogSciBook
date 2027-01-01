@@ -76,7 +76,7 @@ Sigmoids are differentiable everywhere, a property that made backpropagation-bas
 
 The sigmoid functions get their name from the Greek letter for s, and their graphs resemble a stretched-out letter s (figure \ref{abridged_activation_functions}). For the logistic formula above, activation is exactly $.5$ when weighted input is $0$, and $m$ is the slope at this inflection point.
 
-\subsection{Logits and Softmax}
+\subsection{Logits and Softmax}\label{wta_softmax_section}
 
 The preceding functions are local: a node can compute its activation from information available through its connections. \glossary{Softmax}, by contrast, computes all activations in a group together. It converts weighted inputs into a probability distribution: values between $0$ and $1$ that sum to $1$. For a layer with $N$ nodes,
 \[

@@ -511,7 +511,11 @@ tokens, and the targets used in training are one-hot vectors over these 7 tokens
 (Later figures add an 8th token, the period.) But the outputs the network actually produces are
 probability distributions over them (figure \ref{transformerOverview}). They say
 how likely each token is to come next, given all the prompts and responses in
-the context window so far, and given the patterns in the training data. The
+the context window so far, and given the patterns in the training data. For
+example, given ``hello how are'', the network might produce logits of 5 for
+``you'', 3 for ``good'', 2 for ``thank'', and 0 for the other four tokens. Softmax
+converts these to probabilities of about .83, .11, and .04, with the remaining .02
+or so split among the other four. The
 error on the training data can never go to zero, because the same context is
 followed by different tokens in different places in the training data. The best
 the network can do is learn how probable each token is in a given context, and
@@ -548,7 +552,7 @@ add up to a given value $p$, often somewhere in the range of 0.8 to 0.95.}
 
 The softmax temperature parameter can be used here (see section
 \extref{wta_softmax_section}): higher temperatures will add more probability to less likely tokens, making the output more
-random or ``creative''.  Lower temperatures produce more sharply peaked probability distributions, making the output more predictable.\footnote{Temperature and sampling strategies can be explored in the Simbrain simulation \simref{Language $>$ Tiny language model}.}
+random or ``creative''.  Lower temperatures produce more sharply peaked probability distributions, making the output more predictable. In the example above, raising the temperature from 1 to 2 lowers the probability of ``you'' from about .83 to .52, and raises the probability of ``good'' from .11 to .19.\footnote{Temperature and sampling strategies can be explored in the Simbrain simulation \simref{Language $>$ Tiny language model}.}
 
 \section{Parameters and Hyperparameters}
 
