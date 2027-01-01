@@ -69,13 +69,12 @@ def encode(rows):
 
 
 def rescale(rows):
-    """Min-max scale every numeric column to [0, 1] using all 32 cars."""
+    """Divide every numeric column by its maximum over all 32 cars."""
     scaled = [dict(row) for row in rows]
     for col in NUMERIC:
-        lo = min(row[col] for row in rows)
         hi = max(row[col] for row in rows)
         for row in scaled:
-            row[col] = (row[col] - lo) / (hi - lo)
+            row[col] = row[col] / hi
     return scaled
 
 
