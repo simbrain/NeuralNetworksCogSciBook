@@ -37,11 +37,11 @@ apple_pts = [(0.37, 0.24), (0.24, 0.31), (0.34, 0.42)]
 banana_pts = [(0.25, 0.7), (0.34, 0.82)]
 kitten_pts = [(0.86, 0.42), (0.93, 0.62)]
 
-# Three node layers, bottom to top, shaded by activation.
+# Three node layers, bottom to top, shaded by activation. The output is localist: one node each for apple, banana, kitten.
 y_in, y_hid, y_out = 0.85, 1.85, 2.85
 xin = nodes(ax, NX, y_in, [0.9, 0.2, 0.7, 0.0, 0.5], gap=0.38, **LAYER)
 xhid = nodes(ax, NX, y_hid, list(apple_pts[0]), gap=0.55, **LAYER)
-xout = nodes(ax, NX, y_out, [0.1, 0.85, 0.2], gap=0.38, **LAYER)
+xout = nodes(ax, NX, y_out, [1.0, 0.0, 0.0], gap=0.38, **LAYER)
 links(ax, xin, y_in, xhid, y_hid, r=0.13, lw=0.5)
 links(ax, xhid, y_hid, xout, y_out, r=0.13, lw=0.5)
 
