@@ -64,7 +64,7 @@ Second, the memories you train the recurrent network on can interfere with one a
 \begin{figure}[h]
 \centering
 \accessibleimage[scale=.6]{./images/hebb_bipolar_9.png}{Bipolar auto-associative network trained on the same pattern. Red nodes have value one and blue nodes minus one; red and blue connections show excitatory and inhibitory learned weights.}
-\caption[Simbrain screenshot]{Bipolar version of the pattern from figure \ref{binary}, after training on a bipolar version of the same pattern. Notice how some of the weights have turned blue. Thus, when the pattern is recreated, incompatible patterns will be inhibited. This version of the network can learn several patterns.}
+\caption[Simbrain screenshot.]{Bipolar version of the pattern from figure \ref{binary}, after training on a bipolar version of the same pattern. Notice how some of the weights have turned blue. Thus, when the pattern is recreated, incompatible patterns will be inhibited. This version of the network can learn several patterns.}
 \label{bipolar}
 \end{figure}
 % Say more. See Hopfield paper. Potential for recall is proportional to hamming error between patterns. Something like that.
@@ -83,7 +83,7 @@ A special type of recurrent, auto-associative, Hebbian network is a \glossary{Ho
 \begin{figure}[h]
 \centering
 \accessibleimage[width=.6\textwidth]{./images/hopfieldSimbrain2026.png}{Hopfield network in Simbrain after recalling a stored memory. In a sixteen-by-sixteen grid of 256 nodes, the active nodes, with value one, form the letter Z; all other nodes are zero. At left, the network's weight matrix connects back to the grid through a circular arrow, indicating that the nodes are recurrently connected to one another.}
-\caption[Simbrain screenshot]{Hopfield network trained on the pattern for a ``Z''. Though a binary pattern is displayed, behind the scenes this network uses bipolar patterns, with -1's where 0's are.}
+\caption[Simbrain screenshot.]{Hopfield network trained on the pattern for a ``Z''. Though a binary pattern is displayed, behind the scenes this network uses bipolar patterns, with -1's where 0's are.}
 \label{F:hopfield}
 \end{figure}
 

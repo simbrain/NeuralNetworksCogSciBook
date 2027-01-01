@@ -139,7 +139,7 @@ One thing that Oja's rule can do is dimensionality reduction. Recall from chapte
 \begin{figure}[h]
 \centering
 \accessibleimage[scale=.4]{./images/OjasRule.png}{Simbrain illustration of Oja's rule. Three inputs include two noise signals and a sine wave; an output node trained by Oja's rule develops a time series that follows the sine-wave component, unlike an untrained comparison node.}
-\caption[Simbrain screenshot]{An illustration of Oja's rule for dimensionality reduction. Two of the input nodes produce random noise, and the third produces a sine wave. Think of each output node as performing a 3-to-1 dimensionality reduction. The output node on the left was initialized with fixed random weights that don't change. The output node on the right has weights trained by Oja's rule. Time series for two output nodes are shown in the middle and right panels. Notice that the node with weights trained by Oja's rule extracts the sine wave, which is the most informative part of the 3-dimensional input signal.}
+\caption[Simbrain screenshot.]{An illustration of Oja's rule for dimensionality reduction. Two of the input nodes produce random noise, and the third produces a sine wave. Think of each output node as performing a 3-to-1 dimensionality reduction. The output node on the left was initialized with fixed random weights that don't change. The output node on the right has weights trained by Oja's rule. Time series for two output nodes are shown in the middle and right panels. Notice that the node with weights trained by Oja's rule extracts the sine wave, which is the most informative part of the 3-dimensional input signal.}
 \label{oja_dim_reduction}
 \end{figure}
 
@@ -176,7 +176,7 @@ The basic idea is shown in figure \ref{competitive_3} and figure \ref{competitiv
 \begin{figure}[h]
 \centering
 \accessibleimage[scale=.4]{./images/competitive_3.png}{Competitive network for classifying three kinds of simulated odors. Five input nodes connect to three output nodes; the active output node identifies the current odor class.}
-\caption[Simbrain screenshot]{Competitive network with 3 output nodes, which can learn to detect up to 3 clusters in a 5-dimensional input space. Inputs correspond to smells of cheeses and flowers. Once the network has been trained, the output nodes can be labeled. Which output node ends up classifying which type of smell will change from one run to another of this network.}
+\caption[Simbrain screenshot.]{Competitive network with 3 output nodes, which can learn to detect up to 3 clusters in a 5-dimensional input space. Inputs correspond to smells of cheeses and flowers. Once the network has been trained, the output nodes can be labeled. Which output node ends up classifying which type of smell will change from one run to another of this network.}
 \label{competitive_3}
 \end{figure}
 
