@@ -20,10 +20,9 @@
 % footnote on kv caches and memory and performance constraints etc.
 
 % Other general sources 
-% Helpful annotated python implementation:
-% https://nlp.seas.harvard.edu/2018/04/03/attention.html Excellent walkthrough:
-% https://e2eml.school/transformers.html Eric T suggests this workshop:
-% https://www.youtube.com/watch?v=quh7z1q7-uc
+% Helpful annotated python implementation: https://nlp.seas.harvard.edu/2018/04/03/attention.html
+% Excellent walkthrough: https://e2eml.school/transformers.html
+% Eric T suggests this workshop: https://www.youtube.com/watch?v=quh7z1q7-uc
 
 % There are plans to clarify the definition of generalization, discuss
 % different types of generalization failure (misclassification, high regression
@@ -45,7 +44,8 @@ generation like GPT.\footnote{An LLM can be built
 out of something besides transformers, and transformers can process non-linguistic data. For example, by the mid-2020s some state-of-the-art image classification
 models were transformer based, and OpenAI's video
 generation model Sora (2024) ran on a transformer architecture. Transformer-based LLMs include
-OpenAI's GPT series, Google's Gemini, Anthropic's Claude, and Meta's Llama.
+OpenAI's GPT (``Generative Pre-trained Transformer'') series, Google's Gemini,
+Anthropic's Claude, and Meta's Llama.
 Most of these models can only be accessed online but some can be
 downloaded and run locally, further fine-tuned, etc. The Simbrain simulation
 \simref{Language $>$ (Beta) Pretrained language model (LFM2.5)} runs one such model locally. A list of LLMs ranked by
@@ -53,17 +53,12 @@ how well they chat is here: \weburl{https://lmarena.ai/leaderboard}.} We will
 sometimes refer simply to ``LLMs'', by which we mean transformer-based
 LLMs.\footnote{There are numerous high-quality online resources for learning
 about LLMs. An excellent visual introduction is at this website:
-\weburl{https://poloclub.github.io/transformer-explainer/}. 3Blue1Brown is always
+\weburl{https://poloclub.github.io/transformer-explainer/}. Another is at
+\weburl{https://bbycroft.net/llm}. 3Blue1Brown is always
 excellent on visual intuition and he has a YouTube video:
 \weburl{https://www.youtube.com/watch?v=wjZofJX0v4M}. For a more technical
 walkthrough on building an LLM from scratch see Karpathy's tutorial:
 \weburl{https://www.youtube.com/watch?v=kCc8FmEb1nY}.}
-% GPT as a generic term means “Generative Pre-trained Transformer” (though it
-% is often also used to refer specifically to OpenAI’s models. Though the
-% transformer architecture can be used in many ways, it became prominent
-% through its use to support large language models (LLMs), which are language
-% models that generate human readable text.}.  Forward ref to pretraining vs
-% fine tuning.
 
 %  Like \cite{elhage2021mathematical} say, ``We focus on autoregressive,
 % decoder-only transformer language models, such as GPT-3. (The original
@@ -294,37 +289,12 @@ that distinguishes the two uses.
 \label{sequenceDim}
 \end{figure}
 
-Each token in the stack of token embeddings sent to the network is processed separately through its many layers, acquiring different meanings and context as it does.\footnote{Recall the discussion of matrix multiplication and the ``row processing'' perspective (section \extref{matrixMultiplication}), where we can view a matrix multiplication as taking a stack of $N$ row vectors on the left, multiplying them by a matrix on the right, to produce another stack of $N$ row vectors, each of which has been \emph{separately processed} by the matrix on the right.  These ideas apply here.  In fact, with the exception of the self-attention matrix (which considers all the relationships between tokens), all other processing in an LLM operates separately on each token's representation. As a result, we can separately track the transformations a token's vector representation goes through as it makes its way through a network.  We will return to this idea below when we discuss the ``residual stream''.} For example, consider the word ``you'' in figure \ref{sequenceDim}. This is the same word repeated twice, so at the input level, it is associated with the same vector embedding, in this case $(1,2,5,6)$.\footnote{This is not quite right, since something called a positional encoding is often added even at the input level. But even when these positional encodings are removed the points made here apply.} But as the two tokens are processed through the network, their representation will change, reflecting their different positions and functions in the sentence.
+Each token in the stack of token embeddings sent to the network is processed separately through its many layers, acquiring different meanings and context as it does.\footnote{Recall the discussion of matrix multiplication and the ``row processing'' perspective (section \extref{matrixMultiplication}), where we can view a matrix multiplication as taking a stack of $N$ row vectors on the left, multiplying them by a matrix on the right, to produce another stack of $N$ row vectors, each of which has been \emph{separately processed} by the matrix on the right.  These ideas apply here.  In fact, with the exception of the self-attention matrix (which considers all the relationships between tokens), all other processing in an LLM operates separately on each token's representation. As a result, we can separately track the transformations a token's vector representation goes through as it makes its way through a network.  We will return to this idea below when we discuss the ``residual stream''.} For example, consider the word ``you'' in figure \ref{sequenceDim}. This is the same word repeated twice, so at the input level, it is associated with the same vector embedding, in this case $(1,2,5,6)$.\footnote{This is not quite right, since a \glossary{positional encoding} is often added even at the input level. A positional encoding is a set of numbers added to a token's vector that depends on where the token is in the sequence. But even when these positional encodings are removed the points made here apply.} But as the two tokens are processed through the network, their representation will change, reflecting their different positions and functions in the sentence.
 % Residual stream as a "cumulative computational workspace" (Pierre paper)
 
 % We can picture the residual stream as a big shared whiteboard that every
 % head can read from and write to.
 
-% Tim feedback: positional feedback happens too fast.  A mystery is thrown at
-% the reader. Take time and unpack. To make it clear concretely what happens,
-% see the picture I made (positionalEncoding.png). Clarify position is position
-% in sequence.  But it's also confusing how this doesn't mess up the semantics
-% of say king - queen  = man - woman.  The response is something like we now
-% have slightly enriched semantics, like king-at-start-of-sequence, etc., and
-% noting that gradient descent will discover the same things it did before,
-% PLUS representations that are sensitive to position. Separate question: why
-% aren't the weights enough to provide positional encodings, since there is
-% some implicit ordering in it. Another option for positional encoding is to
-% just leave it out from the discussion One interesting feature of transformers
-% is that they do not inherently know about the order of tokens in a sequence.
-% Thus, the tokens in a token embedding matrix are in a sense unordered (their
-% position in a stack is an order, but this information is not easily available
-% to the network given how it processes information), which allows for
-% super-fast parallel processing. Thus a \glossary{positional embedding} (or
-% ``positional encoding'') is used to modify the vectors in a token embedding
-% matrix, often by using a trigonometric function (like sine or cosine) that
-% simply adds more or less to the numbers in the vectors depending on where
-% they are in a sequence.\footnote{This is a kind of feature engineering trick;
-% see chapter \extref{ch_data_science}.}  %In figure
-% \ref{transformerBlockSimple} the encoding subtracts 1 from each component of
-% the word embedding for ``Hello'' (which was $(8,8,6,1)$ for the sample
-% embedding in figure \ref{nextWordPrediction}).
-  
 \section{The Recursive Trick}\label{recursiveTrick}
 
 One confusing thing about figure \ref{nextWordPrediction} is that we go from a
@@ -589,9 +559,6 @@ GPT-3.
 
 % Simbrain pic and discussion somewhere when it's ready
 
-% \footnote{Two excellent visualizations are \weburl{https://bbycroft.net/llm} and
-% \weburl{https://poloclub.github.io/transformer-explainer/}.}
- 
 We have thus far covered high-level features of how LLMs work, but have treated
 the transformer as a black box. The time has come to open up the box. How does
 the fancy feed-forward network at the heart of these models work? Its power
@@ -615,11 +582,9 @@ as it fits in the context window. Each block combines one or more \glossary[atte
 Again, we maintain the ``row processing'' perspective of section
 \extref{matrixMultiplication} throughout the discussion. That is, we treat the inputs to the transformer as a stack of vectors, each corresponding to one token in the context window. In the attention heads these vectors are compared with each other, and then the results of all this attentional processing are passed through the block's MLP, one vector at a time.
 
-% More on normalization, "scaled dot product"
-% Perhaps find a way to parse out the more difficult aspects of this
 The attention heads are where the contextual awareness occurs. Each token
 representation in a stack of inputs is compared to every previous one in the sequence. In our
-simple example, of ``hello how are you?'', ``are'' is compared to ``hello'', ``how'', and itself.\footnote{It is not compared to future tokens ``you'' and ``?'', due to a causal mask, as discussed below.} These comparisons are done using matrices $\textbf{K}$ and $\textbf{Q}$, which stand for key and query. The flow of processing is illustrated in figure \ref{transformerBlockSimple}. The stacks of token representations entering the block are processed through the key and query matrices using matrix multiplication. The resulting stacks of key and query vectors are then compared to each other using a vector-comparison matrix.\footnote{A discussion of how vector comparison matrices are generated is in section \extref{vector_comparisons}; see in particular figure \extref{corrPlot}.} We then use a ``triangular'' or ``causal mask'' to remove entries that compare current tokens to future tokens.\footnote{That would amount to a kind of cheating given that we are trying to predict future tokens and don't want to use future information to do that.} The remaining values are then normalized. This is a matrix of \glossary{attention scores}. Note that this matrix is computed on the fly, at inference time, and is thus represented slightly differently (with a lighter outline) in the figures in this section. It looks like a changing triangular representation in Simbrain, as information is processed through the network. These scores reflect the  degree to which vector representations of tokens should be taken to be similar to each other for the purposes of a given head in a given layer of such a network. In geometric terms, to what extent should those tokens  be represented facing in the same direction in the embedding space?\footnote{We can think about the comparison of keys and queries as a kind of table lookup, where the query asks a kind of question, specifying what a given token is ``looking for'', and the key is a potential answer, advertising ``the kind of information available at those positions'' \cite{beckmann2025mechanistic}. Also see \weburl{https://e2eml.school/transformers.html}. The queries scan across past-token keys (due to the triangular mask that is used) and select information useful for the high-level task of predicting next tokens.} 
+simple example, of ``hello how are you?'', ``are'' is compared to ``hello'', ``how'', and itself.\footnote{It is not compared to future tokens ``you'' and ``?'', due to a causal mask, as discussed below.} These comparisons are done using matrices $\textbf{K}$ and $\textbf{Q}$, which stand for key and query. The flow of processing is illustrated in figure \ref{transformerBlockSimple}. The stacks of token representations entering the block are processed through the key and query matrices using matrix multiplication. The resulting stacks of key and query vectors are then compared to each other using a vector-comparison matrix.\footnote{A discussion of how vector comparison matrices are generated is in section \extref{vector_comparisons}; see in particular figure \extref{corrPlot}.} We then use a ``triangular'' or ``causal mask'' to remove entries that compare current tokens to future tokens.\footnote{That would amount to a kind of cheating given that we are trying to predict future tokens and don't want to use future information to do that.} The remaining values are then scaled and passed through a softmax, so that each row sums to 1. This is a matrix of \glossary{attention scores}. Note that this matrix is computed on the fly, at inference time, and is thus represented slightly differently (with a lighter outline) in the figures in this section. It looks like a changing triangular representation in Simbrain, as information is processed through the network. These scores reflect the  degree to which vector representations of tokens should be taken to be similar to each other for the purposes of a given head in a given layer of such a network. In geometric terms, to what extent should those tokens  be represented facing in the same direction in the embedding space?\footnote{We can think about the comparison of keys and queries as a kind of table lookup, where the query asks a kind of question, specifying what a given token is ``looking for'', and the key is a potential answer, advertising ``the kind of information available at those positions'' \cite{beckmann2025mechanistic}. Also see \weburl{https://e2eml.school/transformers.html}. The queries scan across past-token keys (due to the triangular mask that is used) and select information useful for the high-level task of predicting next tokens.} 
 
 \begin{figure}[ht]
 \centering

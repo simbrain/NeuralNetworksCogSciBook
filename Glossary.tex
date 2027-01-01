@@ -382,7 +382,7 @@ towards a given attractor.
 
 \item[Pool shape] The dimensions of a pooling window in a convolutional neural network, consisting of height and width (e.g., $2 \times 2$ or $3 \times 3$), but no channel dimension. The pooling window slides only in the spatial dimensions.
 
-%\item[Positional encoding] A method used in transformer models to add information about the position of tokens in a sequence to an activity pattern. This is important because transformers process information in parallel without knowledge of where a token occurs in a sequence.
+\item[Positional encoding] A set of numbers added to a token's vector in a transformer that depends on where the token is in the sequence. This is important because transformers process tokens in parallel, without otherwise knowing where each one occurs.
 
 \item[Post-training] The phase of model training that follows pre-training, where a base model is fine-tuned to produce a useful AI assistant. Post-training often cultivates the personalities and behaviors that users experience when interacting with chat models.
 
@@ -570,6 +570,8 @@ towards a given attractor.
 
 \item[Visual cortex] Rear-most region in the occipital lobe involved in visual processing, where primary and secondary visual cortex are housed.
 
+\item[Volume] An array of matrices, that is, a rank-3 tensor or 3d array. The color images and stacks of feature maps processed by convolutional networks are volumes.
+
 \item[Weight] (Synonyms: Connection, artificial synapse) A simulated synapse or synapse-like element in a neural network.
 
 \item[Weighted Input] (Synonym: Net input) Dot product of an input vector and a fan-in weight vector, plus a bias term. Notated $n_i$ for neuron $i$.
@@ -585,6 +587,8 @@ towards a given attractor.
 \item[Wernicke's area] A region of the temporal lobe associated with written and spoken language comprehension. Damage to this area can lead to Wernicke's aphasia, affecting the ability to understand language, even if language production remains intact.
 
 \item[Winner-Take-All] A pool of nodes structured (often with mutually inhibitory connections) so that the node receiving the highest weighted inputs ``wins'' and becomes active, while the other nodes become inactive.
+
+\item[Word embedding] An association of words or other tokens with vectors, in which tokens used in similar ways are associated with nearby vectors. ``Token embedding'' is more accurate, since tokens can also be word parts, punctuation marks, or emojis, but ``word embedding'' is the conventional term.
 
 \item[Zero-shot] The ability of a model or person to perform a task without having seen any specific examples of that task in the context. Zero-shot performance demonstrates that the model has learned generalizable capabilities that transfer to novel situations. Examples include being able to say what will happen if an armload of glassware is dropped or whether a toddler could win an olympic medal.
 

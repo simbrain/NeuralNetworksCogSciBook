@@ -5,14 +5,11 @@
 
 % See Gaspar Begus. Argues that CNNs are more interpretable than transformers and has linked his models to auditory system
 
-% Need glossary entry for volume
-
 % Discuss resnet and the importance of skip connections and the residual stream idea of ch_transformers, and the linear algebra flow diagram section.  It originates in resnet and the idea was that layers don't have to entirely rewrite the representation of the input at each layer — it can refine it, add small changes, correct errors, or compute "residuals."  Also point forward to this in intro chapter.  Without residuals: each layer must produce an entirely new, fully transformed representation of the data. With residuals each layer "starts from" the previous representation and just computes a delta. This  "residual connection" idea entered deep learning through the famous ResNet paper by He et al. (2015/2016), Deep Residual Learning for Image Recognition (CVPR 2016).  Also this is a  way to address vanishing gradient problems.   REFS: intro (skip connections), recurrent supervised (vanishing gradient), linear algebra (residual stream) and transformers
 
 % LeNet as the first major historical example of a CNN. Also introduced pooling. But check this, and coordinate with history chapter.
 % Discuss deep fakes and GANs?
 % Illustrates a standard workflow https://github.com/google-research/tuning_playbook
-% Improve discussion of location invariance
 % Relationship to early work by e.g. Jacobs & Kosslyn (1994)
 
 Convolutional neural networks (or CNNs) are a prominent type of deep neural network. They are a kind of many-layered network that is often used for processing visual inputs, like recognizing patterns in images or movies, though they have broader applications. They make use of a special kind of mapping between node layers, a convolutional layer.
@@ -27,7 +24,6 @@ The topic of convolutional networks is quite involved, and the field is active a
 \section{Convolutional Layers}\label{convolutionalLayer}
 
 The key idea with a convolutional network is to use a special type of weight layer called a \glossary{convolutional layer} to efficiently learn to recognize features in a previous layer.\footnote{An outstanding visual discussion of the concept of convolution is the 3Blue1Brown video at \weburl{https://youtu.be/KuXjwB4LzSA}.} Until now we've been dealing with weight layers that connect all the nodes in a source layer to all the nodes in a target layer. These are called \glossary[dense layer]{dense layers}, or fully connected layers. By contrast, convolutional layers involve a set of weights that is scanned, or convolved, over the source layer's activations to produce activations in a target layer. This operation is called a convolution of the source layer activations. Networks that feature convolutional layers are called \glossary[convolutional neural network]{convolutional neural networks}, or CNNs.
-% Footnote on the mathematical definition of convolution, and how from that standpoint the source node activations are a function from index entries to activations.
 
 \begin{figure}[h]
 \centering
@@ -54,7 +50,7 @@ Notice that the feature map is smaller than the image. Across a row of 9 pixels,
 \text{Output size} = \text{Input size} - \text{Filter size} + 1
 \end{equation}
 
-This is quite different from the weight layers we have studied so far: there are no fixed connections between particular nodes. Instead, the same small set of weights is reused at every position of the input, which is known as \glossary{weight sharing}.\footnote{There is no literal analog in the brain of sliding a filter over an input. However, the brain achieves something similar; see section \ref{cnn_applications}.} As a result, all that must be trained in figure \ref{cnn_filter} is $3 \times 3 = 9$ weights, rather than the $81 \times 49 = 3969$ weights that a dense layer from the input to the feature map would need. This efficiency is part of what made it possible to train such large networks.\footnote{As with ordinary weight layers, a bias is usually added to each dot product, and the result is passed through an activation function, typically ReLU (chapter \extref{ch_act_functions}). The examples and exercises in this chapter leave these steps out to keep the arithmetic simple.} And like other weights, filters are learned rather than programmed (chapter \extref{ch_supervised}; more on this in section \ref{sect_filterBank}).
+This is quite different from the weight layers we have studied so far: there are no fixed connections between particular nodes. Instead, the same small set of weights is reused at every position of the input, which is known as \glossary{weight sharing}.\footnote{There is no literal analog in the brain of sliding a filter over an input. However, the brain achieves something similar; see section \ref{cnn_applications}.} As a result, all that must be trained in figure \ref{cnn_filter} is $3 \times 3 = 9$ weights, rather than the $81 \times 49 = 3969$ weights that a dense layer from the input to the feature map would need. This efficiency is part of what made it possible to train such large networks.\footnote{As with ordinary weight layers, a bias is usually added to each dot product, and the result is passed through an activation function, typically ReLU (chapter \extref{ch_act_functions}). The examples and exercises in this chapter leave these steps out to keep the arithmetic simple.} Weight sharing also means that a feature can be detected wherever it occurs in the input. And like other weights, filters are learned rather than programmed (chapter \extref{ch_supervised}; more on this in section \ref{sect_filterBank}).
 
 \section{Stride and Padding}\label{sect_stride}
 
@@ -72,7 +68,7 @@ where Padding is the number of rows or columns of zeros added to each side. The 
 
 \section{Applying a Filter to a Volume}\label{sect_filterVolume}
 
-So far we have considered an artificial example where the input, filter, and feature map are matrices. However, the power of CNNs is that they can deal well with more complex tensors. In most applications of convolutional networks, the input is a volume: a stack of matrices, that is, a rank-3 tensor or 3d array (see section \extref{sect_tensors}). For example, a color image is usually stored as three channels, which hold its red, green, and blue values (for a fun example that makes this clear, see figure \ref{rgbVolume}). Volumes don't just occur as inputs to a CNN; they also arise inside the network. For example, stacking the feature maps of figures \ref{cnn_filter} and \ref{cnn_filter2} gives a $2 \times 7 \times 7$ volume (following the convention of chapter \extref{ch_linear_algebra}, shapes are given in the order channels, height, width).
+So far we have considered an artificial example where the input, filter, and feature map are matrices. However, the power of CNNs is that they can deal well with more complex tensors. In most applications of convolutional networks, the input is a \glossary{volume}: a stack of matrices, that is, a rank-3 tensor or 3d array (see section \extref{sect_tensors}). For example, a color image is usually stored as three channels, which hold its red, green, and blue values (for a fun example that makes this clear, see figure \ref{rgbVolume}). Volumes don't just occur as inputs to a CNN; they also arise inside the network. For example, stacking the feature maps of figures \ref{cnn_filter} and \ref{cnn_filter2} gives a $2 \times 7 \times 7$ volume (following the convention of chapter \extref{ch_linear_algebra}, shapes are given in the order channels, height, width).
 
 \begin{figure}[h]
 \centering
@@ -117,8 +113,6 @@ In figure \ref{filterToVolume} the input volume is $3 \times 6 \times 6$ and the
 
 \section{Filter Banks}\label{sect_filterBank}
 
-% More on representational width. Link to transformers and multi-head attention
-
 In general, a convolutional layer will involve multiple filters, a \glossary{filter bank}, each of which produces a separate feature map.\footnote{It is helpful to think of a bank of distinct filters, each of which learns a different way of processing the input, but in practice filter banks are stored as rank-4 tensors. For example, in PyTorch, a bank of 96 filters, each with shape $3 \times 11 \times 11$ would be stored as a single tensor with shape $(96, 3, 11, 11)$, where the dimensions represent (number of filters, input channels, height, width). The number of filters is also the number of output channels, so this shape is sometimes written $O \times I \times H \times W$ (output channels, input channels, filter height, filter width), which is how Simbrain labels it (see also section \extref{sect_tensors}). Simbrain displays a filter bank as a grid of small matrices, which can be shown by right-clicking a convolution connector and choosing \simref{Filter Bank View}. To picture it, think of the stack of Rubik's cubes in figure \ref{filterBank}, one per output channel, with each cube spread out from left to right, one slice per input channel. So each row of the grid is one filter, and each column is one input channel.} The two filters of figures \ref{cnn_filter} and \ref{cnn_filter2} already form a small filter bank: applied to the same input, they produce two feature maps, which together make a $2 \times 7 \times 7$ output volume. Figure \ref{filterBank} illustrates the idea. Each filter produces its own output, and the results are concatenated into a new output volume. That is, we just repeat the process discussed in figure \ref{filterToVolume} but do it separately for each filter. In this example, we get a bunch of matrix outputs and concatenate them into one output volume. That is why we said at the end of the last section that the number of channels in an output volume just corresponds to the number of filters we use.
 
 In figure \ref{filterBank}, each filter has 3 channels because the input has 3 channels, and the output has 5 channels because there are 5 filters.
@@ -157,11 +151,7 @@ Recall from the history chapter that the concept of layered feature detection go
 
 A deep convolutional network combines several kinds of layer. Besides convolutional layers, there are \glossary[pooling layer]{pooling layers}, which reduce the amount of information passing through the network without altering its basic structure (section \ref{sect_pooling}). And we can \glossary{flatten} a volume, arranging all its values into a single vector, which takes us back to the node and weight layers of a traditional feed-forward network (section \ref{sect_flatten}). Convolutional, pooling, and flattening layers all play the role of weight layers: they connect one set of activations to the next, even though pooling and flattening have no weights to learn.\footnote{Most deep learning software uses ``layer'' for the operation alone, so a ``convolutional layer'' is what this book would call a weight layer. Simbrain draws the same distinction as this book: tensor layers hold activations, and connectors (convolution, pooling, and flatten connectors) link them.} The volumes between them, such as inputs, feature maps, and pooled outputs, are like node layers. See figure \ref{deepNetExample}.
 
-% From Yamins, 2016: "Deep networks through stacking. Since convolutional layer outputs have the same spatial layout as their inputs, output of one layer can be input to another. HCNNs can thus be stacked into deep networks (figure 1c). Although the local fields seen by units in a single layer have a fixed, small size, the effective receptive field size relative to the original input increases with succeeding layers. Because of repeated striding, deep HCNNs typically become less retinotopic with each succeeding layer, consistent with empirical observations4."
-
 \section{Pooling}\label{sect_pooling}
-
-% Use for things that are getting bigger and bigger so they must be reduced. Also used because they can be used for variable sizes.
 
 \begin{figure}[h]
 \centering

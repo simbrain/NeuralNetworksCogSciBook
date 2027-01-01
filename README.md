@@ -109,7 +109,7 @@ just format-glossary
 - For hyperlinks use `\weburl`
 
 - To reference any Simbrain UI menu, submenu, or menu item (not just the Simulations menu — this also covers menus like Insert, Network, etc.), use `\simref{}` (defined in `BookMacros.tex`) with the exact label, e.g. `\simref{Classical conditioning}`. 
-  - For a simulation, give its path in the Simulations menu, omitting "Simulations" itself and separating levels with `$>$`, e.g. "the Simbrain simulation `\simref{Behaviorism $>$ Classical conditioning}`". For a whole submenu, e.g. "the Simbrain simulations under `\simref{Recurrent networks}`". Avoid the longer "in the X submenu of Simbrain's Simulations menu" phrasing.
+  - For a simulation, give its path in the Simulations menu, omitting "Simulations" itself and separating levels with `$>$`, e.g. "the Simbrain simulation `\simref{Behaviorism $>$ Classical conditioning}`". For a whole submenu, e.g. "the Simbrain simulations under `\simref{Dynamical systems}`". Avoid the longer "in the X submenu of Simbrain's Simulations menu" phrasing.
   - Other menu paths use the same form, e.g. `\simref{Insert $>$ Network $>$ Competitive}`.
   - Put pointers to Simbrain simulations in footnotes, e.g. `\footnote{See the Simbrain simulation \simref{Behaviorism $>$ Classical conditioning}.}`, unless the simulation is itself the topic of the running text.
 
